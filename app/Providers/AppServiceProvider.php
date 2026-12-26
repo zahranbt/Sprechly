@@ -2,6 +2,9 @@
 
 namespace App\Providers;
 
+use App\Mail\BrevoTransport;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +22,13 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Mail::extend('brevo', fn () => new BrevoTransport(config('services.brevo.key')));
+
+        // Di web online, tautan email selalu memakai APP_URL, bukan alamat yang dikirim pengunjung.
+        if ($this->app->isProduction()) {
+            URL::forceRootUrl(config('app.url'));
+        }
+
         if (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https') {
             \Illuminate\Support\Facades\URL::forceScheme('https');
         }

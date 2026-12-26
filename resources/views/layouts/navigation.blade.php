@@ -1,181 +1,75 @@
-<nav x-data="{ open: false }" class="bg-white/90 border-b border-brand-border/80 backdrop-blur-md relative z-50">
-    <!-- Primary Navigation Menu -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between h-14 sm:h-16">
-            <div class="flex">
-                <!-- Logo -->
-                <div class="shrink-0 flex items-center">
-                    <a href="{{ route('dashboard') }}" class="flex items-center gap-2 sm:gap-2.5 group">
-                        <x-application-logo class="block h-7 w-7 sm:h-9 sm:w-9 rounded-lg object-contain shadow-sm group-hover:scale-105 transition-transform duration-200" />
-                        <span class="font-display font-bold text-base sm:text-lg text-[#e5ad41]">Sprechly.id</span>
-                    </a>
-                </div>
+@php
+    $user = Auth::user();
+    $isAdmin = $user->isAdmin();
+    $streak = $user->currentStreak();
 
-                <!-- Navigation Links -->
-                <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-                    @if(!Auth::user()->is_admin)
-                        <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                            {{ __('Dashboard') }}
-                        </x-nav-link>
-                        <x-nav-link :href="route('materials.index')" :active="request()->routeIs('materials.*')">
-                            {{ __('Materials') }}
-                        </x-nav-link>
-                        <x-nav-link :href="route('quizzes.index')" :active="request()->routeIs('quizzes.*')">
-                            {{ __('Quizzes') }}
-                        </x-nav-link>
-                        <x-nav-link :href="route('ai.index')" :active="request()->routeIs('ai.*')">
-                            {{ __('AI Assistant') }}
-                        </x-nav-link>
-                        <x-nav-link :href="route('leaderboard')" :active="request()->routeIs('leaderboard')">
-                            {{ __('Leaderboard') }}
-                        </x-nav-link>
-                    @endif
-                    @if(Auth::user()->is_admin)
-                        <x-nav-link :href="route('admin.dashboard')" :active="request()->routeIs('admin.dashboard')">
-                            {{ __('Dashboard') }}
-                        </x-nav-link>
-                        <x-nav-link :href="route('admin.materials.index')" :active="request()->routeIs('admin.materials.*')">
-                            {{ __('Materials') }}
-                        </x-nav-link>
-                        <x-nav-link :href="route('admin.quizzes.index')" :active="request()->routeIs('admin.quizzes.*')">
-                            {{ __('Quizzes') }}
-                        </x-nav-link>
-                        <x-nav-link :href="route('admin.languages.index')" :active="request()->routeIs('admin.languages.*')">
-                            {{ __('Languages') }}
-                        </x-nav-link>
-                        <x-nav-link :href="route('admin.users.index')" :active="request()->routeIs('admin.users.*')">
-                            {{ __('Users') }}
-                        </x-nav-link>
-                    @endif
-                </div>
+    // Menu atas hanya untuk admin. Pelajar memakai menu bawah (components/bottom-nav).
+    $adminLinks = [
+        ['Dashboard', 'admin.dashboard', 'admin.dashboard'],
+        ['Materials', 'admin.materials.index', 'admin.materials.*'],
+        ['Quizzes', 'admin.quizzes.index', 'admin.quizzes.*'],
+        ['Languages', 'admin.languages.index', 'admin.languages.*'],
+        ['Users', 'admin.users.index', 'admin.users.*'],
+    ];
+@endphp
+
+<nav x-data="{ open: false }" class="relative z-50 bg-navy text-white" aria-label="Menu atas">
+    <div @class(['mx-auto flex h-16 items-center justify-between gap-4 px-4 sm:px-6', 'max-w-6xl' => ! $isAdmin, 'max-w-7xl lg:px-8' => $isAdmin])>
+        <x-brand :href="route('dashboard')" compact />
+
+        @if ($isAdmin)
+            <div class="ms-6 hidden h-full flex-1 gap-7 md:flex">
+                @foreach ($adminLinks as [$label, $route, $pattern])
+                    <x-nav-link :href="route($route)" :active="request()->routeIs($pattern)">{{ __($label) }}</x-nav-link>
+                @endforeach
             </div>
+        @endif
 
-            <!-- Settings Dropdown -->
-            <div class="hidden sm:flex sm:items-center sm:ms-6">
-                <x-dropdown align="right" width="48">
-                    <x-slot name="trigger">
-                        <button class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-semibold rounded-md text-[#e5ad41] bg-white hover:text-[#c49233] focus:outline-none transition ease-in-out duration-150">
-                            <div>{{ Auth::user()->name }}</div>
+        <div class="flex min-w-0 items-center gap-2 sm:gap-3">
+            @unless ($isAdmin)
+                <a href="{{ route('profile.edit') }}" class="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full bg-white/10 px-3.5 font-bold text-gold transition-colors hover:bg-white/15" title="Streak {{ $streak }} hari">
+                    <x-icon name="flame" />
+                    <span aria-hidden="true">{{ $streak }}</span>
+                    <span class="sr-only">Streak {{ $streak }} hari</span>
+                </a>
+            @endunless
 
-                            <div class="ms-1">
-                                <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
-                                </svg>
-                            </div>
-                        </button>
-                    </x-slot>
-
-                    <x-slot name="content">
-                        <x-dropdown-link :href="route('profile.edit')" class="text-[#e5ad41] hover:text-[#c49233]">
-                            {{ __('Profile') }}
-                        </x-dropdown-link>
-
-                        @if(!Auth::user()->is_admin)
-                            <x-dropdown-link :href="route('leaderboard')" class="text-[#e5ad41] hover:text-[#c49233]">
-                                {{ __('Leaderboard') }}
-                            </x-dropdown-link>
-                        @endif
-
-                        <!-- Authentication -->
-                        <div class="border-t border-brand-border my-2"></div>
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
-
-                            <button type="submit" class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 focus:outline-none focus:bg-red-50 transition duration-150 ease-in-out">
-                                {{ __('Log Out') }}
-                            </button>
-                        </form>
-                    </x-slot>
-                </x-dropdown>
-            </div>
-
-            <!-- Hamburger -->
-            <div class="-me-2 flex items-center sm:hidden">
-                <button @click="open = ! open" class="inline-flex items-center justify-center p-1.5 rounded-md text-brand-text-secondary hover:text-brand-text hover:bg-brand-bg focus:outline-none focus:bg-brand-bg transition duration-150 ease-in-out">
-                    <svg class="h-5 w-5" stroke="currentColor" fill="none" viewBox="0 0 24 24">
-                        <path :class="{'hidden': open, 'inline-flex': ! open }" class="inline-flex" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-                        <path :class="{'hidden': ! open, 'inline-flex': open }" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Responsive Navigation Menu with Smooth .25s ease Transition -->
-    <div x-show="open"
-         x-cloak
-         x-transition:enter="transition ease-out duration-250 transform origin-top"
-         x-transition:enter-start="opacity-0 -translate-y-2.5 scale-98"
-         x-transition:enter-end="opacity-100 translate-y-0 scale-100"
-         x-transition:leave="transition ease-in duration-200 transform origin-top"
-         x-transition:leave-start="opacity-100 translate-y-0 scale-100"
-         x-transition:leave-end="opacity-0 -translate-y-2.5 scale-98"
-         class="sm:hidden">
-        <div class="pt-1.5 pb-2 space-y-0.5">
-            @if(!Auth::user()->is_admin)
-                <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                    {{ __('Dashboard') }}
-                </x-responsive-nav-link>
-                <x-responsive-nav-link :href="route('materials.index')" :active="request()->routeIs('materials.*')">
-                    {{ __('Materials') }}
-                </x-responsive-nav-link>
-                <x-responsive-nav-link :href="route('quizzes.index')" :active="request()->routeIs('quizzes.*')">
-                    {{ __('Quizzes') }}
-                </x-responsive-nav-link>
-                <x-responsive-nav-link :href="route('ai.index')" :active="request()->routeIs('ai.*')">
-                    {{ __('AI Assistant') }}
-                </x-responsive-nav-link>
-                <x-responsive-nav-link :href="route('leaderboard')" :active="request()->routeIs('leaderboard')">
-                    {{ __('Leaderboard') }}
-                </x-responsive-nav-link>
-            @endif
-            @if(Auth::user()->is_admin)
-                <x-responsive-nav-link :href="route('admin.dashboard')" :active="request()->routeIs('admin.dashboard')">
-                    {{ __('Dashboard') }}
-                </x-responsive-nav-link>
-                <x-responsive-nav-link :href="route('admin.materials.index')" :active="request()->routeIs('admin.materials.*')">
-                    {{ __('Materials') }}
-                </x-responsive-nav-link>
-                <x-responsive-nav-link :href="route('admin.quizzes.index')" :active="request()->routeIs('admin.quizzes.*')">
-                    {{ __('Quizzes') }}
-                </x-responsive-nav-link>
-                <x-responsive-nav-link :href="route('admin.languages.index')" :active="request()->routeIs('admin.languages.*')">
-                    {{ __('Languages') }}
-                </x-responsive-nav-link>
-                <x-responsive-nav-link :href="route('admin.users.index')" :active="request()->routeIs('admin.users.*')">
-                    {{ __('Users') }}
-                </x-responsive-nav-link>
-            @endif
-        </div>
-
-        <!-- Responsive Settings Options -->
-        <div class="pt-2 pb-1 border-t border-brand-border">
-            <div class="px-4">
-                <div class="font-medium text-sm text-[#e5ad41]">{{ Auth::user()->name }}</div>
-                <div class="font-medium text-xs text-[#e5ad41]/80">{{ Auth::user()->email }}</div>
-            </div>
-
-            <div class="mt-1.5 space-y-0.5">
-                <x-responsive-nav-link :href="route('profile.edit')" class="text-[#e5ad41] hover:text-[#c49233]">
-                    {{ __('Profile') }}
-                </x-responsive-nav-link>
-
-                @if(!Auth::user()->is_admin)
-                    <x-responsive-nav-link :href="route('leaderboard')" class="text-[#e5ad41] hover:text-[#c49233]">
-                        {{ __('Leaderboard') }}
-                    </x-responsive-nav-link>
-                @endif
-
-                <!-- Authentication -->
-                <div class="border-t border-brand-border my-1.5"></div>
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-
-                    <button type="submit" class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 focus:outline-none focus:bg-red-50 transition duration-150 ease-in-out">
-                        {{ __('Log Out') }}
+            <x-dropdown align="right" width="w-56">
+                <x-slot name="trigger">
+                    <button type="button" class="flex h-11 max-w-full items-center gap-2 rounded-full bg-white py-1 pl-1 pr-3 text-sm font-bold text-navy transition-colors hover:bg-slate-100">
+                        <x-avatar :user="$user" class="h-9 w-9" />
+                        <span class="truncate sm:max-w-[180px]">{{ $user->name }}</span>
+                        <x-icon name="chevron-down" class="h-4 w-4" />
                     </button>
-                </form>
-            </div>
+                </x-slot>
+
+                <x-slot name="content">
+                    <x-dropdown-link :href="route('profile.edit')"><x-icon name="user" class="h-5 w-5 text-slate-500" />{{ __('Profile') }}</x-dropdown-link>
+                    @unless ($isAdmin)
+                        <x-dropdown-link :href="route('leaderboard')"><x-icon name="trophy" class="h-5 w-5 text-slate-500" />{{ __('Leaderboard') }}</x-dropdown-link>
+                    @endunless
+                    <form method="POST" action="{{ route('logout') }}" class="mt-1 border-t border-slate-200 pt-1">
+                        @csrf
+                        <button type="submit" class="flex w-full items-center gap-3 px-4 py-2.5 text-start text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100">
+                            <x-icon name="logout" class="h-5 w-5 text-slate-500" />{{ __('Log Out') }}
+                        </button>
+                    </form>
+                </x-slot>
+            </x-dropdown>
+
+            @if ($isAdmin)
+                <button type="button" @click="open = ! open" :aria-expanded="open" class="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 md:hidden" aria-label="Buka menu">
+                    <x-icon name="menu" />
+                </button>
+            @endif
         </div>
     </div>
+
+    @if ($isAdmin)
+        <div x-show="open" x-cloak class="border-t border-white/15 pb-2 md:hidden">
+            @foreach ($adminLinks as [$label, $route, $pattern])
+                <x-responsive-nav-link :href="route($route)" :active="request()->routeIs($pattern)">{{ __($label) }}</x-responsive-nav-link>
+            @endforeach
+        </div>
+    @endif
 </nav>

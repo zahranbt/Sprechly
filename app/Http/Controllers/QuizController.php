@@ -34,10 +34,16 @@ class QuizController extends Controller
             $query->where('category', $request->string('category'));
         }
 
-        $quizzes = $query->paginate(8);
-        $languages = Language::where('is_active', true)->orderBy('name')->get();
+        $quizzes = $query->paginate(12)->withQueryString();
+        $languages = Language::where('is_active', true)->orderBy('id')->get();
 
-        return view('quizzes.index', compact('quizzes', 'languages'));
+        // Nilai terbaik setiap kuis yang pernah dikerjakan
+        $bestScores = QuizAttempt::where('user_id', Auth::id())
+            ->selectRaw('quiz_id, max(score) as best')
+            ->groupBy('quiz_id')
+            ->pluck('best', 'quiz_id');
+
+        return view('quizzes.index', compact('quizzes', 'languages', 'bestScores'));
     }
 
     public function show(Quiz $quiz)

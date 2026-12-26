@@ -48,7 +48,7 @@ class UserController extends Controller
 
         User::create($validated);
 
-        return redirect()->route('admin.users.index')->with('status', 'User berhasil dibuat.');
+        return redirect()->route('admin.users.index')->with('status', 'Pengguna berhasil dibuat.');
     }
 
     /**
@@ -91,12 +91,12 @@ class UserController extends Controller
         // Prevent demoting the only admin
         $totalAdmins = User::where('role', 'admin')->orWhere('is_admin', true)->count();
         if ($user->isAdmin() && !$validated['is_admin'] && $totalAdmins <= 1) {
-            return back()->withInput()->withErrors(['role' => 'Tidak dapat mengubah role satu-satunya admin dalam sistem.']);
+            return back()->withInput()->withErrors(['role' => 'Peran satu-satunya admin tidak bisa diubah.']);
         }
 
         $user->update($validated);
 
-        return redirect()->route('admin.users.index')->with('status', 'User berhasil diperbarui.');
+        return redirect()->route('admin.users.index')->with('status', 'Pengguna berhasil diperbarui.');
     }
 
     /**
@@ -107,7 +107,7 @@ class UserController extends Controller
         $totalAdmins = User::where('role', 'admin')->orWhere('is_admin', true)->count();
 
         if ($user->isAdmin() && $totalAdmins <= 1) {
-            return back()->withErrors(['user' => 'Tidak dapat menghapus user ini karena merupakan satu-satunya Admin dalam sistem.']);
+            return back()->withErrors(['user' => 'Satu-satunya admin tidak bisa dihapus.']);
         }
 
         if (auth()->id() === $user->id) {
@@ -116,6 +116,6 @@ class UserController extends Controller
 
         $user->delete();
 
-        return redirect()->route('admin.users.index')->with('status', 'User berhasil dihapus.');
+        return redirect()->route('admin.users.index')->with('status', 'Pengguna berhasil dihapus.');
     }
 }

@@ -53,7 +53,7 @@ class QuizController extends Controller
             $this->syncQuestions($quiz, $request->input('questions', []));
         });
 
-        return redirect()->route('admin.quizzes.index')->with('status', 'Quiz berhasil dibuat.');
+        return redirect()->route('admin.quizzes.index')->with('status', 'Kuis berhasil dibuat.');
     }
 
     /**
@@ -98,7 +98,7 @@ class QuizController extends Controller
             $this->syncQuestions($quiz, $request->input('questions', []));
         });
 
-        return redirect()->route('admin.quizzes.index')->with('status', 'Quiz berhasil diperbarui.');
+        return redirect()->route('admin.quizzes.index')->with('status', 'Kuis berhasil diperbarui.');
     }
 
     /**
@@ -108,7 +108,7 @@ class QuizController extends Controller
     {
         $quiz->delete();
 
-        return redirect()->route('admin.quizzes.index')->with('status', 'Quiz berhasil dihapus.');
+        return redirect()->route('admin.quizzes.index')->with('status', 'Kuis berhasil dihapus.');
     }
 
     private function syncQuestions(Quiz $quiz, array $questions): void

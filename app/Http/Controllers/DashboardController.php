@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Achievement;
 use App\Models\ActivityLog;
 use App\Models\DailyChallenge;
 use App\Models\Language;
@@ -26,20 +27,22 @@ class DashboardController extends Controller
             return redirect()->route('admin.dashboard');
         }
 
+        // --- Bahasa yang sedang dipelajari ---
+        $preference = $user->activePreference();
+        $languages = Language::where('is_active', true)->orderBy('id')->get();
+        $ofLanguage = fn ($query) => $query->where('is_published', true)
+            ->when($preference, fn ($q) => $q->where('language_id', $preference->language_id));
+
         // --- Data Statistik & Rekapitulasi ---
-        $completedMaterialsCount = UserProgress::where('user_id', $user->id)
+        $completedMaterials = UserProgress::where('user_id', $user->id)
             ->whereNotNull('learning_material_id')
             ->where('status', 'Completed')
-            ->count();
+            ->pluck('learning_material_id');
 
-        $totalMaterialsCount = LearningMaterial::count();
-
-        $completedQuizzesCount = QuizAttempt::where('user_id', $user->id)
+        $attemptedQuizzes = QuizAttempt::where('user_id', $user->id)
             ->whereNotNull('completed_at')
-            ->distinct('quiz_id')
-            ->count('quiz_id');
-
-        $totalQuizzesCount = Quiz::count();
+            ->distinct()
+            ->pluck('quiz_id');
 
         $averageScore = round(
             QuizAttempt::where('user_id', $user->id)
@@ -49,34 +52,49 @@ class DashboardController extends Controller
 
         $stats = [
             'xp' => $user->xp ?? 0,
-            'appLevel' => method_exists($user, 'calculateLevel') ? $user->calculateLevel() : 1,
-            'streak' => $user->daily_streak ?? 0,
+            'appLevel' => $user->calculateLevel(),
+            'streak' => $user->currentStreak(),
             'averageScore' => $averageScore,
-            'completedMaterialsCount' => $completedMaterialsCount,
-            'totalMaterialsCount' => $totalMaterialsCount,
-            'completedQuizzesCount' => $completedQuizzesCount,
-            'totalQuizzesCount' => $totalQuizzesCount,
+            'completedMaterialsCount' => $ofLanguage(LearningMaterial::whereIn('id', $completedMaterials))->count(),
+            'totalMaterialsCount' => $ofLanguage(LearningMaterial::query())->count(),
+            'completedQuizzesCount' => $ofLanguage(Quiz::whereIn('id', $attemptedQuizzes))->count(),
+            'totalQuizzesCount' => $ofLanguage(Quiz::query())->count(),
         ];
 
-        // --- Preferensi & Bahasa ---
-        $preferredLanguage = UserLearningPreference::where('user_id', $user->id)->first();
-        $languages = Language::all();
+        // --- Langkah berikutnya: materi dan kuis pertama yang belum dikerjakan di level ini ---
+        $nextMaterial = $preference
+            ? $ofLanguage(LearningMaterial::whereNotIn('id', $completedMaterials))->where('level', $preference->target_level)->oldest('id')->first()
+            : null;
+        $nextQuiz = $preference
+            ? $ofLanguage(Quiz::whereNotIn('id', $attemptedQuizzes))->where('level', $preference->target_level)->withCount('questions')->oldest('id')->first()
+            : null;
+
+        // --- Bonus streak yang belum didapat ---
+        $streakBonus = Achievement::where('is_active', true)
+            ->whereNotIn('id', $user->achievements()->pluck('achievements.id'))
+            ->get()
+            ->first(fn (Achievement $achievement) => isset($achievement->criteria['streak_days']));
 
         // --- Aktivitas Terakhir & Challenge ---
         $recentActivities = ActivityLog::where('user_id', $user->id)
             ->latest()
+            ->latest('id')
             ->take(5)
             ->get();
 
         $activeChallenges = DailyChallenge::where('is_active', true)
-            ->take(4)
+            ->when($preference, fn ($query) => $query->where('language_id', $preference->language_id))
+            ->take(2)
             ->get();
 
         return view('dashboard', compact(
             'user',
             'stats',
-            'preferredLanguage',
+            'preference',
             'languages',
+            'nextMaterial',
+            'nextQuiz',
+            'streakBonus',
             'recentActivities',
             'activeChallenges'
         ));
@@ -104,12 +122,16 @@ class DashboardController extends Controller
             $preference->updateProgress();
         }
 
+        // Bahasa yang terakhir disimpan jadi bahasa aktif di beranda
+        $preference->touch();
+
         /** @var User $user */
         $user = Auth::user();
         $user->proficiency_level = $validated['target_level'];
+        $user->avatar ??= config("sprechly.languages.{$preference->language->code}") ? $preference->language->code : null;
         $user->save();
 
-        return redirect()->route('dashboard')->with('status', 'Language preferences updated successfully.');
+        return redirect()->route('dashboard')->with('status', "Sekarang kamu belajar bahasa {$preference->language->label}, level ".config("sprechly.levels.{$preference->target_level}").'.');
     }
 
     public function leaderboard()

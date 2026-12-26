@@ -32,16 +32,16 @@ class MaterialController extends Controller
             $query->where('category', $request->string('category'));
         }
 
-        $materials = $query->paginate(12);
-        $languages = Language::where('is_active', true)->orderBy('name')->get();
+        $materials = $query->paginate(12)->withQueryString();
+        $languages = Language::where('is_active', true)->orderBy('id')->get();
 
-        // Get material counts per language
-        $languageCounts = LearningMaterial::select('language_id', \DB::raw('count(*) as count'))
-            ->where('is_published', true)
-            ->groupBy('language_id')
-            ->pluck('count', 'language_id');
+        // Materi yang sudah dibaca diberi tanda centang
+        $completedIds = UserProgress::where('user_id', Auth::id())
+            ->where('status', 'Completed')
+            ->whereNotNull('learning_material_id')
+            ->pluck('learning_material_id');
 
-        return view('materials.index', compact('materials', 'languages', 'languageCounts'));
+        return view('materials.index', compact('materials', 'languages', 'completedIds'));
     }
 
     public function show(LearningMaterial $material)

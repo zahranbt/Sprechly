@@ -1,74 +1,75 @@
 <section>
-    <header>
-        <h2 class="text-lg font-bold text-slate-900">
-            {{ __('Profile Information') }}
-        </h2>
-        <p class="mt-0.5 text-sm text-slate-500">
-            {{ __("Update your account's profile information and email address.") }}
-        </p>
-    </header>
+    <h2 class="text-xl font-extrabold tracking-tight">Foto dan data diri</h2>
+
+    @if (session('status') === 'profile-updated')
+        <x-auth-session-status class="mt-4" status="Profilmu sudah disimpan." />
+    @endif
 
     <form id="send-verification" method="post" action="{{ route('verification.send') }}">
         @csrf
     </form>
 
-    <form method="post" action="{{ route('profile.update') }}" class="mt-4 space-y-4">
+    <form method="post" action="{{ route('profile.update') }}" class="mt-5 space-y-5">
         @csrf
         @method('patch')
 
+        <fieldset>
+            <legend class="form-label">Foto profil</legend>
+            <div class="mt-3 grid grid-cols-3 gap-x-2 gap-y-4 sm:grid-cols-6">
+                @foreach (config('sprechly.languages') as $code => $language)
+                    <label class="pick">
+                        <input type="radio" name="avatar" value="{{ $code }}" @checked(old('avatar', $user->avatar) === $code)>
+                        <x-avatar :code="$code" class="h-16 w-16 sm:h-14 sm:w-14" />
+                        <span>{{ $language['character'] }}</span>
+                    </label>
+                @endforeach
+                <label class="pick">
+                    <input type="radio" name="avatar" value="" @checked(! old('avatar', $user->avatar))>
+                    <x-avatar :user="new App\Models\User(['name' => $user->name])" class="h-16 w-16 !text-lg sm:h-14 sm:w-14" />
+                    <span>Inisial</span>
+                </label>
+            </div>
+            <x-input-error :messages="$errors->get('avatar')" />
+        </fieldset>
+
         <div>
             <x-input-label for="name" :value="__('Name')" />
-            <input id="name" name="name" type="text" class="input-pill mt-1" value="{{ old('name', $user->name) }}" required autofocus autocomplete="name" />
-            <x-input-error class="mt-1.5" :messages="$errors->get('name')" />
+            <input id="name" name="name" type="text" class="input-pill" value="{{ old('name', $user->name) }}" required autocomplete="name">
+            <x-input-error :messages="$errors->get('name')" />
         </div>
 
         <div>
             <x-input-label for="email" :value="__('Email')" />
-            <input id="email" name="email" type="email" class="input-pill mt-1" value="{{ old('email', $user->email) }}" required autocomplete="username" />
-            <x-input-error class="mt-1.5" :messages="$errors->get('email')" />
+            <input id="email" name="email" type="email" class="input-pill" value="{{ old('email', $user->email) }}" required autocomplete="username">
+            <x-input-error :messages="$errors->get('email')" />
 
             @if ($user instanceof \Illuminate\Contracts\Auth\MustVerifyEmail && ! $user->hasVerifiedEmail())
-                <div class="mt-2">
-                    <p class="text-xs text-slate-700">
-                        {{ __('Your email address is unverified.') }}
-                        <button form="send-verification" class="underline font-semibold text-[#1b3358] hover:text-[#12223c]">
-                            {{ __('Click here to re-send the verification email.') }}
-                        </button>
-                    </p>
+                <p class="mt-2 text-sm">
+                    Email ini belum diverifikasi.
+                    <button form="send-verification" class="text-link">Kirim ulang tautannya</button>
+                </p>
 
-                    @if (session('status') === 'verification-link-sent')
-                        <p class="mt-1.5 font-medium text-xs text-emerald-700">
-                            {{ __('A new verification link has been sent to your email address.') }}
-                        </p>
-                    @endif
+                @if (session('status') === 'verification-link-sent')
+                    <x-auth-session-status class="mt-2" status="Tautan baru sudah kami kirim ke emailmu." />
+                @endif
+            @endif
+        </div>
+
+        @unless ($user->isAdmin())
+            <fieldset>
+                <legend class="form-label">Level</legend>
+                <div class="grid grid-cols-3 gap-1 rounded-full bg-slate-100 p-1">
+                    @foreach (config('sprechly.levels') as $value => $label)
+                        <label class="segment">
+                            <input type="radio" name="proficiency_level" value="{{ $value }}" @checked(old('proficiency_level', $user->proficiency_level) === $value)>
+                            {{ $label }}
+                        </label>
+                    @endforeach
                 </div>
-            @endif
-        </div>
+                <x-input-error :messages="$errors->get('proficiency_level')" />
+            </fieldset>
+        @endunless
 
-        @if(!Auth::user()->isAdmin())
-            <div>
-                <x-input-label for="proficiency_level" :value="__('Proficiency Level')" />
-                <select id="proficiency_level" name="proficiency_level" class="input-pill mt-1">
-                    <option value="Beginner" @selected($user->proficiency_level === 'Beginner')>Beginner</option>
-                    <option value="Intermediate" @selected($user->proficiency_level === 'Intermediate')>Intermediate</option>
-                    <option value="Advanced" @selected($user->proficiency_level === 'Advanced')>Advanced</option>
-                </select>
-                <x-input-error class="mt-1.5" :messages="$errors->get('proficiency_level')" />
-            </div>
-        @endif
-
-        <div class="flex items-center gap-3 pt-1">
-            <button type="submit" class="btn-primary text-sm">{{ __('Save') }}</button>
-
-            @if (session('status') === 'profile-updated')
-                <p
-                    x-data="{ show: true }"
-                    x-show="show"
-                    x-transition
-                    x-init="setTimeout(() => show = false, 2000)"
-                    class="text-sm font-medium text-emerald-700"
-                >{{ __('Saved.') }}</p>
-            @endif
-        </div>
+        <button type="submit" class="btn-primary w-full">Simpan profil</button>
     </form>
 </section>

@@ -1,57 +1,74 @@
+@php
+    $quiz = $attempt->quiz;
+    $passed = $attempt->score >= 75;
+    $heading = match (true) {
+        $passed => 'Bagus, kamu lulus!',
+        $attempt->score >= 50 => 'Sedikit lagi, ayo ulangi',
+        default => 'Belum lulus, ayo ulangi',
+    };
+    $write = fn ($answer) => is_array($answer) ? implode(', ', $answer) : ($answer ?? '');
+@endphp
+
 <x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-display text-2xl font-bold">Hasil Quiz</h2>
-    </x-slot>
+    <x-slot name="title">Hasil kuis</x-slot>
 
-    <div class="py-10">
-        <div class="max-w-5xl mx-auto sm:px-6 lg:px-8 space-y-6">
-
-
-            <div class="card-surface p-6">
-                <p class="text-sm text-brand-text-secondary">{{ $attempt->quiz->title }} • {{ $attempt->quiz->language->name }}</p>
-                <h3 class="font-display text-4xl font-bold mt-1">{{ $attempt->score }}%</h3>
-                <p class="mt-2">Benar {{ $attempt->correct_answers }} dari {{ $attempt->total_questions }} soal.</p>
-                <p class="mt-3 rounded-xl bg-brand-bg p-3 text-sm"><strong>Rekomendasi:</strong> {{ $attempt->recommendation }}</p>
+    <div class="mx-auto max-w-3xl px-4 pt-6 sm:px-6 sm:pt-10">
+        <section class="flex items-end gap-4 overflow-hidden rounded-[28px] bg-navy px-5 pt-6 text-white sm:px-9 sm:pt-9">
+            <div class="min-w-0 flex-1 pb-6 sm:pb-9">
+                <p class="text-sm text-white/75">{{ $quiz->display_title }}</p>
+                <h1 class="mt-1 text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl">{{ $heading }}</h1>
+                <p class="mt-4 text-6xl font-extrabold tracking-tight text-gold sm:text-7xl">{{ $attempt->score }}</p>
+                <p class="mt-1 text-white/80">Benar {{ $attempt->correct_answers }} dari {{ $attempt->total_questions }} soal</p>
             </div>
+            <x-character :code="$quiz->language->code" @class(['w-28 shrink-0 sm:w-52', 'is-talking' => $passed]) />
+        </section>
 
-            <div class="card-surface p-6">
-                <h3 class="font-display text-xl font-bold">Pembahasan</h3>
-                <div class="mt-4 space-y-4">
-                    @foreach($attempt->submitted_answers ?? [] as $row)
-                        <div class="rounded-xl border border-brand-border p-4">
-                            <p class="font-semibold">{{ $row['question'] ?? '-' }}</p>
-                            <p class="text-sm mt-2">Jawaban Anda: <strong>{{ is_array($row['submitted'] ?? null) ? implode(', ', $row['submitted']) : ($row['submitted'] ?? '-') }}</strong></p>
-                            <p class="text-sm">Jawaban Benar: <strong>{{ is_array($row['correct'] ?? null) ? implode(', ', $row['correct']) : ($row['correct'] ?? '-') }}</strong></p>
-                            <p class="text-sm mt-1 {{ ($row['is_correct'] ?? false) ? 'text-emerald-600' : 'text-rose-600' }}">
-                                {{ ($row['is_correct'] ?? false) ? 'Benar' : 'Salah' }}
-                            </p>
-                            @if(!empty($row['explanation']))
-                                <p class="text-sm text-brand-text-secondary mt-1">{{ $row['explanation'] }}</p>
+        <p class="mt-5 rounded-2xl bg-gold-tint px-5 py-4 font-medium text-navy">{{ $attempt->recommendation }}</p>
+
+        <div class="mt-5 flex flex-col gap-3 sm:flex-row">
+            <a href="{{ route('quizzes.index', ['language' => $quiz->language->code]) }}" class="btn-primary">Kuis lainnya</a>
+            <a href="{{ route('quizzes.show', $quiz) }}" class="btn-secondary">Ulangi kuis ini</a>
+        </div>
+
+        <section class="mt-10">
+            <h2 class="text-xl font-extrabold tracking-tight">Pembahasan</h2>
+            <ol class="mt-4 space-y-4">
+                @foreach ($attempt->submitted_answers ?? [] as $row)
+                    @php $correct = $row['is_correct'] ?? false; @endphp
+                    <li class="card-surface flex gap-4 p-5 sm:p-6">
+                        <span @class(['flex h-10 w-10 shrink-0 items-center justify-center rounded-full', 'bg-gold text-navy' => $correct, 'bg-danger-tint text-danger' => ! $correct])>
+                            <x-icon :name="$correct ? 'check' : 'close'" />
+                            <span class="sr-only">{{ $correct ? 'Benar' : 'Salah' }}</span>
+                        </span>
+                        <div class="min-w-0">
+                            <p class="font-bold leading-snug text-slate-900">{{ $row['question'] ?? '' }}</p>
+                            @unless ($correct)
+                                <p class="mt-2">Jawabanmu: {{ $write($row['submitted'] ?? null) ?: 'tidak dijawab' }}</p>
+                            @endunless
+                            <p class="mt-1">Jawaban benar: <strong class="text-navy">{{ $write($row['correct'] ?? null) }}</strong></p>
+                            @if (! empty($row['explanation']))
+                                <p class="mt-2 text-slate-600">{{ $row['explanation'] }}</p>
                             @endif
                         </div>
+                    </li>
+                @endforeach
+            </ol>
+        </section>
+
+        @if ($nextRecommendations->isNotEmpty())
+            <section class="mt-10">
+                <h2 class="text-xl font-extrabold tracking-tight">Baca materi ini</h2>
+                <ul class="mt-3 grid gap-3 sm:grid-cols-3">
+                    @foreach ($nextRecommendations as $material)
+                        <li>
+                            <a href="{{ route('materials.show', $material->slug) }}" class="card-surface block h-full p-4">
+                                <span class="block font-bold leading-snug text-slate-900">{{ $material->title }}</span>
+                                <span class="text-sm text-slate-600">{{ __($material->category) }}</span>
+                            </a>
+                        </li>
                     @endforeach
-                </div>
-            </div>
-
-            <div class="card-surface p-6">
-                <h3 class="font-display text-xl font-bold">Materi Berikutnya</h3>
-                <div class="grid md:grid-cols-3 gap-3 mt-4">
-                    @forelse($nextRecommendations as $material)
-                        <a href="{{ route('materials.show', $material->slug) }}" class="rounded-xl border border-brand-border p-4 block hover:border-brand-primary transition">
-                            <p class="font-semibold">{{ $material->title }}</p>
-                            <p class="text-sm text-brand-text-secondary">{{ $material->category }}</p>
-                        </a>
-                    @empty
-                        <p class="text-brand-text-secondary">Belum ada rekomendasi materi.</p>
-                    @endforelse
-                </div>
-
-                <div class="flex items-center gap-3 pt-6 mt-6 border-t border-brand-border">
-                    <a href="{{ route('quizzes.index') }}" class="inline-flex items-center px-4 py-2 rounded-xl border border-brand-border text-sm font-medium text-brand-text-secondary hover:bg-brand-bg transition duration-150 ease-in-out">
-                        Back to Quizzes
-                    </a>
-                </div>
-            </div>
-        </div>
+                </ul>
+            </section>
+        @endif
     </div>
 </x-app-layout>

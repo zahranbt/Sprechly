@@ -54,7 +54,7 @@ class NewPasswordController extends Controller
         );
 
         if ($status == Password::PASSWORD_RESET) {
-            return redirect()->route('login')->with('status', 'Password berhasil direset! Silakan login dengan password baru Anda.');
+            return redirect()->route('login')->with('status', 'Password baru sudah disimpan. Silakan masuk.');
         }
 
         Log::warning('Password reset failed', [

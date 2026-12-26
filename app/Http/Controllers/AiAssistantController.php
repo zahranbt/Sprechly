@@ -13,7 +13,7 @@ class AiAssistantController extends Controller
 {
     // ─── Page ────────────────────────────────────────────────────────────────
 
-    public function index()
+    public function index(Request $request)
     {
         $user = Auth::user();
 
@@ -22,14 +22,19 @@ class AiAssistantController extends Controller
                 ->with('info', 'Admin users access materials directly.');
         }
 
-        $languages = Language::where('is_active', true)->orderBy('name')->get();
+        $languages = Language::where('is_active', true)->orderBy('id')->get();
         $sessions  = AiConversationSession::where('user_id', Auth::id())
             ->with('language')
             ->latest('updated_at')
             ->limit(20)
             ->get();
 
-        return view('ai.index', compact('languages', 'sessions'));
+        // Bahasa dari tautan (?bahasa=ja), atau bahasa yang sedang dipelajari
+        $language = $languages->firstWhere('code', $request->query('bahasa'))
+            ?? $languages->firstWhere('id', $user->activePreference()?->language_id)
+            ?? $languages->first();
+
+        return view('ai.index', compact('languages', 'sessions', 'language'));
     }
 
     // ─── Session CRUD ─────────────────────────────────────────────────────────

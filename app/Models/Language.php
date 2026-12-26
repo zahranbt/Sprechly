@@ -21,6 +21,14 @@ class Language extends Model
         'is_active' => 'boolean',
     ];
 
+    /**
+     * Nama bahasa dalam bahasa Indonesia. Bahasa di luar config/sprechly.php memakai nama aslinya.
+     */
+    public function getLabelAttribute(): string
+    {
+        return config("sprechly.languages.{$this->code}.name", $this->name);
+    }
+
     public function materials()
     {
         return $this->hasMany(LearningMaterial::class);

@@ -1,11 +1,9 @@
-@props(['active'])
+@props(['active' => false])
 
-@php
-$classes = ($active ?? false)
-            ? 'block w-full ps-3 pe-4 py-2 border-l-4 border-[#1b3358] text-start text-base font-medium text-brand-text bg-brand-bg/60 focus:outline-none focus:text-brand-text focus:bg-brand-bg focus:border-[#1b3358] transition duration-150 ease-in-out'
-            : 'block w-full ps-3 pe-4 py-2 border-l-4 border-transparent text-start text-base font-medium text-brand-text-secondary hover:text-brand-text hover:bg-brand-bg/50 hover:border-brand-border focus:outline-none focus:text-brand-text focus:bg-brand-bg/50 focus:border-brand-border transition duration-150 ease-in-out';
-@endphp
-
-<a {{ $attributes->merge(['class' => $classes]) }}>
+<a {{ $attributes->class([
+    'block w-full border-l-4 px-4 py-3 text-base font-semibold',
+    'border-gold bg-white/10 text-white' => $active,
+    'border-transparent text-white/80 hover:bg-white/5 hover:text-white' => ! $active,
+])->merge($active ? ['aria-current' => 'page'] : []) }}>
     {{ $slot }}
 </a>

@@ -23,6 +23,22 @@ class Quiz extends Model
         'is_published' => 'boolean',
     ];
 
+    /** Judul dan deskripsi untuk pelajar. Terjemahan kuis bawaan ada di lang/id/quizzes.php. */
+    public function getDisplayTitleAttribute(): string
+    {
+        return $this->translated($this->title);
+    }
+
+    public function getDisplayDescriptionAttribute(): string
+    {
+        return $this->translated($this->description);
+    }
+
+    private function translated(?string $text): string
+    {
+        return ((array) trans('quizzes'))[$text ?? ''] ?? (string) $text;
+    }
+
     public function language()
     {
         return $this->belongsTo(Language::class);

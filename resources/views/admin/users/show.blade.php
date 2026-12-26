@@ -1,10 +1,10 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-display text-2xl font-bold">User Details</h2>
+        <h2 class="font-display text-2xl font-bold">Detail pengguna</h2>
     </x-slot>
 
     <div class="py-10">
-        <div class="max-w-3xl mx-auto sm:px-6 lg:px-8 space-y-4">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
             <div class="card-surface p-6 space-y-4">
                 <div class="flex items-center justify-between pb-4 border-b border-brand-border">
                     <div>
@@ -13,12 +13,12 @@
                     </div>
                     <div>
                         @if($user->isAdmin())
-                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#1b3358]/10 text-[#1b3358]">
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-navy/10 text-navy">
                                 Admin
                             </span>
                         @else
                             <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">
-                                User
+                                Pengguna
                             </span>
                         @endif
                     </div>
@@ -26,7 +26,7 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                     <div class="p-3 rounded-xl bg-brand-bg">
-                        <span class="text-xs text-brand-text-secondary block">Proficiency Level</span>
+                        <span class="text-xs text-brand-text-secondary block">Level</span>
                         <span class="font-semibold">{{ $user->proficiency_level ?? 'Beginner' }}</span>
                     </div>
 
@@ -36,24 +36,24 @@
                     </div>
 
                     <div class="p-3 rounded-xl bg-brand-bg">
-                        <span class="text-xs text-brand-text-secondary block">Daily Streak</span>
-                        <span class="font-semibold">{{ $user->daily_streak ?? 0 }} Days</span>
+                        <span class="text-xs text-brand-text-secondary block">Streak</span>
+                        <span class="font-semibold">{{ $user->daily_streak ?? 0 }} hari</span>
                     </div>
 
                     <div class="p-3 rounded-xl bg-brand-bg">
-                        <span class="text-xs text-brand-text-secondary block">Account Status</span>
+                        <span class="text-xs text-brand-text-secondary block">Status akun</span>
                         @if($user->is_active ?? true)
-                            <span class="font-semibold text-emerald-700">Active</span>
+                            <span class="font-semibold text-navy">Aktif</span>
                         @else
-                            <span class="font-semibold text-rose-700">Inactive</span>
+                            <span class="font-semibold text-danger">Nonaktif</span>
                         @endif
                     </div>
 
                     <div class="p-3 rounded-xl bg-brand-bg">
-                        <span class="text-xs text-brand-text-secondary block">Registered At</span>
+                        <span class="text-xs text-brand-text-secondary block">Terdaftar sejak</span>
                         <span class="font-semibold">
                             @if(!empty($user->created_at))
-                                {{ \Illuminate\Support\Carbon::parse($user->created_at)->format('d M Y, H:i') }}
+                                {{ \Illuminate\Support\Carbon::parse($user->created_at)->translatedFormat('d M Y, H:i') }}
                             @else
                                 -
                             @endif
@@ -61,23 +61,23 @@
                     </div>
 
                     <div class="p-3 rounded-xl bg-brand-bg">
-                        <span class="text-xs text-brand-text-secondary block">Email Verified</span>
+                        <span class="text-xs text-brand-text-secondary block">Email terverifikasi</span>
                         <span class="font-semibold">
                             @if(!empty($user->email_verified_at))
-                                Yes ({{ \Illuminate\Support\Carbon::parse($user->email_verified_at)->format('d M Y') }})
+                                Sudah ({{ \Illuminate\Support\Carbon::parse($user->email_verified_at)->translatedFormat('d M Y') }})
                             @else
-                                No
+                                Belum
                             @endif
                         </span>
                     </div>
                 </div>
 
                 <div class="flex items-center gap-3 pt-4 border-t border-brand-border">
-                    <a href="{{ route('admin.users.index') }}" class="inline-flex items-center px-4 py-2 rounded-xl border border-brand-border text-sm font-medium text-brand-text-secondary hover:bg-brand-bg transition duration-150 ease-in-out">
-                        Back
+                    <a href="{{ route('admin.users.index') }}" class="btn-secondary">
+                        Kembali
                     </a>
-                    <a href="{{ route('admin.users.edit', $user) }}" class="btn-primary text-sm">
-                        Edit User
+                    <a href="{{ route('admin.users.edit', $user) }}" class="btn-primary">
+                        Ubah pengguna
                     </a>
                 </div>
             </div>

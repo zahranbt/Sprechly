@@ -1,46 +1,37 @@
 <x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-display text-2xl font-bold">Latihan & Quiz</h2>
-    </x-slot>
+    <x-slot name="title">Kuis</x-slot>
 
-    <div class="py-10">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <form method="GET" class="card-surface p-4 grid md:grid-cols-4 gap-3">
-                <select name="language" class="input-pill">
-                    <option value="">Semua Bahasa</option>
-                    @foreach($languages as $language)
-                        <option value="{{ $language->code }}" @selected(request('language') === $language->code)>{{ $language->name }}</option>
-                    @endforeach
-                </select>
-                <select name="level" class="input-pill">
-                    <option value="">Semua Level</option>
-                    @foreach(['Beginner','Intermediate','Advanced'] as $level)
-                        <option value="{{ $level }}" @selected(request('level') === $level)>{{ $level }}</option>
-                    @endforeach
-                </select>
-                <select name="category" class="input-pill">
-                    <option value="">Semua Kategori</option>
-                    @foreach(['Vocabulary Quiz','Grammar Quiz','Listening Question','Mixed'] as $category)
-                        <option value="{{ $category }}" @selected(request('category') === $category)>{{ $category }}</option>
-                    @endforeach
-                </select>
-                <button class="btn-primary">Filter</button>
-            </form>
+    <div class="mx-auto max-w-6xl px-4 pt-8 sm:px-6 sm:pt-12">
+        <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">Kuis</h1>
+        <p class="mt-1.5 text-lg text-slate-600">Setiap jawaban benar dapat 10 XP, dan setiap soal ada pembahasannya.</p>
 
-            <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-4 mt-6">
-                @forelse($quizzes as $quiz)
-                    <a href="{{ route('quizzes.show', $quiz) }}" class="card-surface p-4 block">
-                        <p class="text-xs text-brand-text-secondary">{{ $quiz->language->name }} • {{ $quiz->level }}</p>
-                        <h3 class="font-display font-bold text-lg mt-2">{{ $quiz->title }}</h3>
-                        <p class="text-sm text-brand-text-secondary mt-1">{{ $quiz->category }}</p>
-                        <p class="text-sm mt-2">{{ $quiz->questions->count() }} soal</p>
+        <x-filters class="mt-7" route="quizzes.index" icon="quiz" :languages="$languages" :categories="['Vocabulary Quiz', 'Grammar Quiz', 'Listening Question', 'Mixed']" />
+
+        <ul class="mt-7 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            @forelse ($quizzes as $quiz)
+                <li>
+                    <a href="{{ route('quizzes.show', $quiz) }}" class="card-surface flex h-full gap-4 p-5">
+                        <x-avatar :code="$quiz->language->code" class="h-12 w-12" />
+                        <span class="min-w-0 flex-1">
+                            <span class="block text-sm text-slate-600">{{ $quiz->language->label }}, {{ config("sprechly.levels.{$quiz->level}") }}</span>
+                            <span class="mt-0.5 block text-lg font-bold leading-snug text-slate-900">{{ $quiz->display_title }}</span>
+                            <span class="mt-3 flex items-center justify-between gap-2 text-sm font-semibold text-navy">
+                                {{ __($quiz->category) }}, {{ $quiz->questions->count() }} soal
+                                @isset($bestScores[$quiz->id])
+                                    <span class="rounded-full bg-gold-tint px-3 py-1">Nilai {{ $bestScores[$quiz->id] }}</span>
+                                @endisset
+                            </span>
+                        </span>
                     </a>
-                @empty
-                    <p class="text-brand-text-secondary">Quiz belum tersedia.</p>
-                @endforelse
-            </div>
+                </li>
+            @empty
+                <li class="card-surface col-span-full p-8 text-center">
+                    <p class="text-lg font-bold text-slate-900">Belum ada kuis untuk pilihan ini</p>
+                    <a href="{{ route('quizzes.index') }}" class="btn-secondary mt-4">Tampilkan semua kuis</a>
+                </li>
+            @endforelse
+        </ul>
 
-            <div class="mt-6">{{ $quizzes->links() }}</div>
-        </div>
+        <div class="mt-7">{{ $quizzes->links() }}</div>
     </div>
 </x-app-layout>

@@ -28,7 +28,7 @@ Laravel 10, Blade, Tailwind CSS, MySQL, Laravel Breeze, and the Gemini API.
 
 ## Run it on your computer
 
-You need PHP 8.1 or newer, Composer, Node.js, and MySQL.
+You need PHP 8.2 or newer, Composer, Node.js, and MySQL.
 
 1. Install everything:
 

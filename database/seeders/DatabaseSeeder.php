@@ -28,11 +28,14 @@ class DatabaseSeeder extends Seeder
             Language::updateOrCreate(['code' => $language['code']], $language);
         }
 
-        $admin = User::updateOrCreate(
-            ['email' => 'admin@sprechly.test'],
+        // Di web online, email dan password admin diambil dari pengaturan hosting (lihat sprechly:setup).
+        $online = app()->isProduction();
+
+        User::updateOrCreate(
+            ['email' => $online ? config('sprechly.admin.email') : 'admin@sprechly.test'],
             [
                 'name' => 'Sprechly Admin',
-                'password' => Hash::make('password'),
+                'password' => Hash::make($online ? config('sprechly.admin.password') : 'password'),
                 'email_verified_at' => now(),
                 'proficiency_level' => 'Advanced',
                 'is_admin' => true,
@@ -41,18 +44,21 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        User::updateOrCreate(
-            ['email' => 'learner@sprechly.test'],
-            [
-                'name' => 'Sprechly Learner',
-                'password' => Hash::make('password'),
-                'email_verified_at' => now(),
-                'proficiency_level' => 'Beginner',
-                'is_admin' => false,
-                'is_active' => true,
-                'role' => 'user',
-            ]
-        );
+        // Akun contoh dengan password mudah hanya untuk di laptop
+        if (! $online) {
+            User::updateOrCreate(
+                ['email' => 'learner@sprechly.test'],
+                [
+                    'name' => 'Sprechly Learner',
+                    'password' => Hash::make('password'),
+                    'email_verified_at' => now(),
+                    'proficiency_level' => 'Beginner',
+                    'is_admin' => false,
+                    'is_active' => true,
+                    'role' => 'user',
+                ]
+            );
+        }
 
         Achievement::updateOrCreate(
             ['name' => 'First Steps'],
@@ -68,7 +74,7 @@ class DatabaseSeeder extends Seeder
         Achievement::updateOrCreate(
             ['name' => 'Quiz Master'],
             [
-                'description' => 'Selesaikan 5 quiz dengan sempurna.',
+                'description' => 'Dapat nilai sempurna di 5 kuis.',
                 'xp_reward' => 100,
                 'badge_icon' => 'trophy',
                 'criteria' => ['perfect_quiz_score' => 5],
@@ -79,7 +85,7 @@ class DatabaseSeeder extends Seeder
         Achievement::updateOrCreate(
             ['name' => 'Dedicated Learner'],
             [
-                'description' => 'Selesaikan 10 materi pembelajaran.',
+                'description' => 'Selesaikan 10 materi.',
                 'xp_reward' => 150,
                 'badge_icon' => 'book',
                 'criteria' => ['completed_materials' => 10],
@@ -101,7 +107,7 @@ class DatabaseSeeder extends Seeder
         Achievement::updateOrCreate(
             ['name' => 'Week Warrior'],
             [
-                'description' => 'Main berturut-turut selama 7 hari.',
+                'description' => 'Belajar 7 hari berturut-turut.',
                 'xp_reward' => 300,
                 'badge_icon' => 'fire',
                 'criteria' => ['streak_days' => 7],

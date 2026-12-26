@@ -4,17 +4,13 @@ namespace App\Services;
 
 use App\Models\Language;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 
 class GeminiService
 {
     private array $defaultModels = [
-        'gemini-3.6-flash',
-        'gemini-3.7-flash',
-        'gemini-3.5-flash',
-        'gemini-3-flash-preview',
-        'gemini-flash-latest',
-        'gemini-pro-latest',
-        'gemini-2.5-pro',
+        'gemini-3.5-flash-lite', // paling cepat menjawab di paket gratis
+        'gemini-3.8-flash',
     ];
 
     /**
@@ -49,7 +45,7 @@ class GeminiService
         $instruction = $this->getModeInstruction($mode, $languageText);
         $temperature = $this->getTemperatureForMode($mode);
 
-        $configuredModel = config('services.gemini.model', 'gemini-1.5-flash');
+        $configuredModel = config('services.gemini.model', 'gemini-3.5-flash-lite');
         $modelsToTry     = array_unique(array_merge([$configuredModel], $this->defaultModels));
         $endpoint        = rtrim(config('services.gemini.endpoint', 'https://generativelanguage.googleapis.com/v1beta'), '/');
 
@@ -63,7 +59,7 @@ class GeminiService
         $errors = [];
 
         foreach ($modelsToTry as $model) {
-            $url = "{$endpoint}/models/{$model}:generateContent?key={$apiKey}";
+            $url = "{$endpoint}/models/{$model}:generateContent";
 
             // Payload with systemInstruction (supported by newer models)
             $payload = [
@@ -73,14 +69,14 @@ class GeminiService
                 'contents'         => $contents,
                 'generationConfig' => [
                     'temperature'     => $temperature,
-                    'maxOutputTokens' => 1200,
+                    'maxOutputTokens' => 4096,
                     'topP'            => 0.8,
                 ],
             ];
 
             try {
-                $response = Http::timeout(config('services.gemini.timeout', 30))
-                    ->withHeaders(['Content-Type' => 'application/json'])
+                $response = Http::timeout(config('services.gemini.timeout', 14))
+                    ->withHeaders(['Content-Type' => 'application/json', 'x-goog-api-key' => $apiKey])
                     ->post($url, $payload);
 
                 if ($response->successful()) {
@@ -114,13 +110,13 @@ class GeminiService
                             'contents'         => $fallbackContents,
                             'generationConfig' => [
                                 'temperature'     => $temperature,
-                                'maxOutputTokens' => 1200,
+                                'maxOutputTokens' => 4096,
                                 'topP'            => 0.8,
                             ],
                         ];
 
-                        $fallbackResponse = Http::timeout(config('services.gemini.timeout', 30))
-                            ->withHeaders(['Content-Type' => 'application/json'])
+                        $fallbackResponse = Http::timeout(config('services.gemini.timeout', 14))
+                            ->withHeaders(['Content-Type' => 'application/json', 'x-goog-api-key' => $apiKey])
                             ->post($url, $fallbackPayload);
 
                         if ($fallbackResponse->successful()) {
@@ -141,9 +137,10 @@ class GeminiService
             }
         }
 
-        $errorDetails = implode(', ', array_slice($errors, 0, 3));
+        // Rinciannya untuk tim di log, bukan untuk pelajar
+        Log::error('Gemini failed', ['errors' => $errors]);
 
-        return "Error: Tidak dapat terhubung ke Gemini API. Detail: {$errorDetails}. Pastikan API key valid dan cek kuota/koneksi.";
+        return 'Error: Tutor AI sedang tidak bisa menjawab. Coba lagi sebentar lagi.';
     }
 
     /**
@@ -161,11 +158,11 @@ class GeminiService
         }
 
         $endpoint = rtrim(config('services.gemini.endpoint', 'https://generativelanguage.googleapis.com/v1beta'), '/');
-        $url      = "{$endpoint}/models?key={$apiKey}";
+        $url      = "{$endpoint}/models";
 
         try {
             $response = Http::timeout(10)
-                ->withHeaders(['Content-Type' => 'application/json'])
+                ->withHeaders(['Content-Type' => 'application/json', 'x-goog-api-key' => $apiKey])
                 ->get($url);
 
             if ($response->successful()) {
@@ -245,7 +242,9 @@ class GeminiService
             'AI Roleplay' => $baseIntro . "Mode: Roleplay/Skenario Percakapan. "
                 . "Bermain peran dalam skenario situasi percakapan bahasa {$languageText} yang diberikan pengguna. "
                 . "Tetap berada di dalam karakter dan sesuaikan gaya bahasa sesuai konteks situasi (misal: memesan di restoran, check-in hotel, interview kerja, atau belanja). "
-                . "Buat percakapan terasa hidup, berikan tanggapan yang alami, dan ajukan pertanyaan balik yang relevan.",
+                . "Buat percakapan terasa hidup, berikan tanggapan yang alami, dan ajukan pertanyaan balik yang relevan. "
+                . "Jika pengguna tidak meminta situasi lain, jadilah pewawancara kerja atau beasiswa: ajukan satu pertanyaan setiap giliran, "
+                . "beri masukan singkat dalam bahasa Indonesia atas jawabannya, lalu lanjut ke pertanyaan berikutnya.",
         ];
 
         return $instructions[$mode] ?? $baseIntro . "Berikan jawaban yang jelas, ringkas, dan edukatif dalam bahasa {$languageText}.";

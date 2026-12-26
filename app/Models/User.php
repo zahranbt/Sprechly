@@ -6,6 +6,8 @@ use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 
 class User extends Authenticatable implements MustVerifyEmail
@@ -20,6 +22,7 @@ class User extends Authenticatable implements MustVerifyEmail
     protected $fillable = [
         'name',
         'email',
+        'avatar',
         'password',
         'proficiency_level',
         'xp',
@@ -112,6 +115,47 @@ class User extends Authenticatable implements MustVerifyEmail
 
         $this->last_activity_at = now();
         $this->save();
+    }
+
+    /**
+     * Bahasa yang terakhir dipilih atau dipelajari.
+     */
+    public function activePreference(): ?UserLearningPreference
+    {
+        return $this->learningPreferences()->with('language')->latest('updated_at')->latest('id')->first();
+    }
+
+    /**
+     * Streak yang masih berjalan. Nol kalau kemarin dan hari ini belum belajar.
+     */
+    public function currentStreak(): int
+    {
+        if (! $this->last_activity_at || Carbon::parse($this->last_activity_at)->lt(now()->subDay()->startOfDay())) {
+            return 0;
+        }
+
+        return (int) $this->daily_streak;
+    }
+
+    /**
+     * Tujuh hari terakhir untuk kalender streak, dari yang paling lama sampai hari ini.
+     */
+    public function lastSevenDays(): Collection
+    {
+        $studied = $this->activityLogs()
+            ->where('created_at', '>=', now()->subDays(6)->startOfDay())
+            ->pluck('created_at')
+            ->map(fn ($date) => $date->toDateString());
+
+        return collect(range(6, 0))->map(function (int $daysAgo) use ($studied) {
+            $date = now()->subDays($daysAgo);
+
+            return [
+                'label' => $date->translatedFormat('D'),
+                'studied' => $studied->contains($date->toDateString()),
+                'today' => $daysAgo === 0,
+            ];
+        });
     }
 
     /**

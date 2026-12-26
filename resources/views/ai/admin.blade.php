@@ -137,11 +137,11 @@
                                     </td>
                                     <td class="px-4 py-3">
                                         @if($progress->status === 'Completed')
-                                            <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-100 text-green-700">
+                                            <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-navy-tint text-navy">
                                                 Completed
                                             </span>
                                         @else
-                                            <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-yellow-100 text-yellow-700">
+                                            <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gold-tint text-gold-dark">
                                                 In Progress
                                             </span>
                                         @endif

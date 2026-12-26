@@ -1,11 +1,9 @@
-@props(['active', 'isAdmin' => false])
+@props(['active' => false])
 
-@php
-$classes = ($active ?? false)
-            ? 'inline-flex items-center pt-1 border-b-2 border-[#1b3358] text-sm font-semibold leading-5 text-brand-text focus:outline-none focus:border-[#1b3358] transition duration-150 ease-in-out'
-            : 'inline-flex items-center pt-1 border-b-2 border-transparent text-sm font-medium leading-5 text-brand-text-secondary hover:text-brand-text hover:border-[#1b3358]/50 focus:outline-none focus:text-brand-text focus:border-[#1b3358]/50 transition duration-150 ease-in-out';
-@endphp
-
-<a {{ $attributes->merge(['class' => $classes]) }}>
+<a {{ $attributes->class([
+    'inline-flex h-full items-center border-b-[3px] pt-[3px] text-sm font-semibold transition-colors',
+    'border-gold text-white' => $active,
+    'border-transparent text-white/75 hover:text-white' => ! $active,
+])->merge($active ? ['aria-current' => 'page'] : []) }}>
     {{ $slot }}
 </a>

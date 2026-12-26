@@ -1,52 +1,27 @@
-<section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-    <div class="min-w-0">
-        <h2 class="text-lg font-bold text-slate-900">
-            {{ __('Delete Account') }}
-        </h2>
-        <p class="mt-0.5 text-sm text-slate-500">
-            {{ __('Once your account is deleted, all of its resources and data will be permanently deleted.') }}
-        </p>
+<section class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+        <h2 class="text-xl font-extrabold tracking-tight">Hapus akun</h2>
+        <p class="mt-1 text-slate-600">Semua progres dan streak ikut terhapus.</p>
     </div>
 
-    <button
-        type="button"
-        x-data=""
-        x-on:click.prevent="$dispatch('open-modal', 'confirm-user-deletion')"
-        class="inline-flex items-center justify-center rounded-full px-5 min-h-[44px] text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 active:scale-[0.98] transition shrink-0"
-    >{{ __('Delete Account') }}</button>
+    <button type="button" class="shrink-0 self-start font-bold text-danger underline underline-offset-4 hover:text-danger-dark sm:self-auto" style="min-height: 44px"
+            x-data @click="$dispatch('open-modal', 'confirm-user-deletion')">Hapus akun</button>
 
-    <x-modal name="confirm-user-deletion" :show="$errors->userDeletion->isNotEmpty()" focusable>
-        <form method="post" action="{{ route('profile.destroy') }}" class="p-6">
+    <x-modal name="confirm-user-deletion" :show="$errors->userDeletion->isNotEmpty()" max-width="md" focusable>
+        <form method="post" action="{{ route('profile.destroy') }}" class="p-6 sm:p-8">
             @csrf
             @method('delete')
 
-            <h2 class="text-lg font-bold text-slate-900">
-                {{ __('Are you sure you want to delete your account?') }}
-            </h2>
+            <h2 class="text-xl font-extrabold tracking-tight">Yakin mau menghapus akun?</h2>
+            <p class="mt-2 text-slate-600">Akunmu tidak bisa dikembalikan. Tulis password untuk melanjutkan.</p>
 
-            <p class="mt-1 text-sm text-slate-500">
-                {{ __('Once your account is deleted, all of its resources and data will be permanently deleted. Please enter your password to confirm you would like to permanently delete your account.') }}
-            </p>
+            <label for="delete_password" class="sr-only">Password</label>
+            <input id="delete_password" name="password" type="password" class="input-pill mt-5" placeholder="Password" autocomplete="current-password">
+            <x-input-error :messages="$errors->userDeletion->get('password')" />
 
-            <div class="mt-5">
-                <x-input-label for="password" value="{{ __('Password') }}" class="sr-only" />
-                <input
-                    id="password"
-                    name="password"
-                    type="password"
-                    class="input-pill"
-                    placeholder="{{ __('Password') }}"
-                />
-                <x-input-error :messages="$errors->userDeletion->get('password')" class="mt-1.5" />
-            </div>
-
-            <div class="mt-5 flex justify-end gap-2.5">
-                <button type="button" class="btn-secondary text-sm" x-on:click="$dispatch('close')">
-                    {{ __('Cancel') }}
-                </button>
-                <button type="submit" class="inline-flex items-center justify-center rounded-full px-5 min-h-[44px] text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 active:scale-[0.98] transition">
-                    {{ __('Delete Account') }}
-                </button>
+            <div class="mt-5 grid grid-cols-2 gap-3">
+                <button type="button" class="btn-secondary" @click="$dispatch('close')">Batal</button>
+                <button type="submit" class="btn-danger">Hapus akun</button>
             </div>
         </form>
     </x-modal>

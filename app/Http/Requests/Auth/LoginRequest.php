@@ -63,7 +63,7 @@ class LoginRequest extends FormRequest
             RateLimiter::hit($this->throttleKey());
 
             throw ValidationException::withMessages([
-                'email' => 'Akun Anda telah dinonaktifkan. Silakan hubungi admin.',
+                'email' => 'Akunmu dinonaktifkan. Silakan hubungi admin.',
             ]);
         }
 
@@ -80,8 +80,9 @@ class LoginRequest extends FormRequest
             }
         }
 
-        // Fallback untuk plain-text legacy password
-        if (! $isPasswordValid && hash_equals($storedPassword, $password)) {
+        // Password lama yang masih tersimpan sebagai teks biasa diterima sekali, lalu langsung di-hash.
+        // Kalau yang tersimpan sudah berupa hash, hash itu sendiri tidak boleh dipakai untuk masuk.
+        if (empty($algoInfo['algo']) && hash_equals($storedPassword, $password)) {
             $user->forceFill([
                 'password' => Hash::make($password),
             ])->save();
@@ -96,16 +97,8 @@ class LoginRequest extends FormRequest
             ]);
         }
 
-        // Cek apakah email sudah diverifikasi
-        if (is_null($user->email_verified_at)) {
-            RateLimiter::hit($this->throttleKey());
-
-            throw ValidationException::withMessages([
-                'email' => 'Silakan verifikasi email Anda terlebih dahulu. Cek kotak masuk atau spam.',
-            ]);
-        }
-
-        // Login user
+        // Akun yang belum verifikasi boleh masuk, tapi middleware "verified" hanya memberinya halaman
+        // verifikasi. Tanpa ini, tautan email yang dibuka di perangkat lain tidak bisa dipakai.
         Auth::login($user, $this->boolean('remember'));
 
         RateLimiter::clear($this->throttleKey());

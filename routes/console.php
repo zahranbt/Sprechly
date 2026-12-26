@@ -1,7 +1,9 @@
 <?php
 
+use App\Models\Language;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\DB;
 
 /*
 |--------------------------------------------------------------------------
@@ -17,3 +19,24 @@ use Illuminate\Support\Facades\Artisan;
 Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
+
+// Dijalankan hosting setiap deploy: memperbarui tabel, lalu mengisi materi dan admin hanya kalau masih kosong.
+Artisan::command('sprechly:setup', function () {
+    $this->call('migrate', ['--force' => true]);
+
+    if (Language::exists()) {
+        $this->info('Data sudah ada, tidak diisi ulang.');
+
+        return 0;
+    }
+
+    if (app()->isProduction() && (! config('sprechly.admin.email') || strlen((string) config('sprechly.admin.password')) < 12)) {
+        $this->error('Isi ADMIN_EMAIL dan ADMIN_PASSWORD (minimal 12 karakter) di pengaturan hosting dulu.');
+
+        return 1;
+    }
+
+    DB::transaction(fn () => $this->call('db:seed', ['--force' => true]));
+
+    return 0;
+})->purpose('Menyiapkan database web online');

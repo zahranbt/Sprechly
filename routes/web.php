@@ -34,7 +34,8 @@ Route::middleware('guest')->group(function () {
     // Register
     Route::get('register', [RegisteredUserController::class, 'create'])
         ->name('register');
-    Route::post('register', [RegisteredUserController::class, 'store']);
+    Route::post('register', [RegisteredUserController::class, 'store'])
+        ->middleware('throttle:10,1,register'); // 10 kali per menit, supaya bot tidak menghabiskan kuota email
 
     // Password Reset
     Route::get('forgot-password', [PasswordResetLinkController::class, 'create'])
@@ -95,7 +96,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/ai', [AiAssistantController::class, 'index'])->name('ai.index');
     Route::post('/ai/sessions', [AiAssistantController::class, 'newSession'])->name('ai.sessions.create');
     Route::get('/ai/sessions/{session}', [AiAssistantController::class, 'loadSession'])->name('ai.sessions.load');
-    Route::post('/ai/sessions/{session}/message', [AiAssistantController::class, 'sendMessage'])->name('ai.sessions.message');
+    Route::post('/ai/sessions/{session}/message', [AiAssistantController::class, 'sendMessage'])
+        ->middleware('throttle:10,1,ai') // 10 pesan per menit, supaya satu orang tidak menghabiskan kuota Gemini
+        ->name('ai.sessions.message');
     Route::delete('/ai/sessions/{session}', [AiAssistantController::class, 'deleteSession'])->name('ai.sessions.delete');
 
     Route::get('/leaderboard', [DashboardController::class, 'leaderboard'])->name('leaderboard');

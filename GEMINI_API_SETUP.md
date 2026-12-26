@@ -17,6 +17,6 @@ Di file `.env` di root project, tambahkan atau update baris berikut:
 ```env
 GEMINI_API_KEY=AIzaSy...
 GEMINI_ENDPOINT=[https://generativelanguage.googleapis.com/v1beta](https://generativelanguage.googleapis.com/v1beta)
-GEMINI_MODEL=gemini-1.5-flash
-GEMINI_TIMEOUT=30
+GEMINI_MODEL=gemini-3.5-flash-lite
+GEMINI_TIMEOUT=14
 GEMINI_MAX_RETRIES=3

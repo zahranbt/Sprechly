@@ -43,6 +43,17 @@ class ProfileTest extends TestCase
         $this->assertNull($user->email_verified_at);
     }
 
+    public function test_character_can_be_chosen_as_profile_photo(): void
+    {
+        $user = User::factory()->create();
+        $data = ['name' => $user->name, 'email' => $user->email];
+
+        $this->actingAs($user)->patch('/profile', $data + ['avatar' => 'ko'])->assertSessionHasNoErrors();
+        $this->assertSame('ko', $user->refresh()->avatar);
+
+        $this->actingAs($user)->patch('/profile', $data + ['avatar' => 'tidak-ada'])->assertSessionHasErrors('avatar');
+    }
+
     public function test_email_verification_status_is_unchanged_when_the_email_address_is_unchanged(): void
     {
         $user = User::factory()->create();

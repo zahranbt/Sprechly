@@ -1,33 +1,18 @@
 <x-guest-layout>
-    <div class="mb-6">
-        <h1 class="text-xl font-bold text-slate-900 tracking-tight" style="font-family: 'Space Grotesk', sans-serif;">
-            Konfirmasi Password
-        </h1>
-        <p class="text-xs text-slate-500 mt-1">
-            Ini adalah area aman. Harap masukkan password akunmu untuk melanjutkan.
-        </p>
-    </div>
+    <x-slot name="title">Konfirmasi password</x-slot>
 
-    <form method="POST" action="{{ route('password.confirm') }}" class="space-y-4">
+    <h1 class="text-2xl font-extrabold tracking-tight">Konfirmasi password</h1>
+    <p class="mt-1.5 text-slate-600">Bagian ini perlu memastikan bahwa ini benar kamu.</p>
+
+    <form method="POST" action="{{ route('password.confirm') }}" class="mt-6 space-y-5">
         @csrf
 
-        <!-- Password -->
         <div>
             <label for="password" class="form-label">Password</label>
-            <input id="password" 
-                   type="password" 
-                   name="password" 
-                   class="form-input" 
-                   required 
-                   autocomplete="current-password" 
-                   placeholder="••••••••" />
-            <x-input-error :messages="$errors->get('password')" class="mt-1.5 text-xs text-rose-500" />
+            <x-password-input name="password" autocomplete="current-password" />
+            <x-input-error :messages="$errors->get('password')" />
         </div>
 
-        <div class="pt-2">
-            <button type="submit" class="btn-submit">
-                Konfirmasi
-            </button>
-        </div>
+        <button type="submit" class="btn-submit">Konfirmasi</button>
     </form>
 </x-guest-layout>

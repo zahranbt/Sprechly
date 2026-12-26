@@ -16,7 +16,7 @@ class IsAdmin
     public function handle(Request $request, Closure $next): Response
     {
         if (! $request->user() || ! $request->user()->isAdmin()) {
-            abort(403, 'Anda tidak memiliki akses admin.');
+            abort(403, 'Halaman ini khusus admin.');
         }
 
         return $next($request);

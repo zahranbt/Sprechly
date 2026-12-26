@@ -1,37 +1,33 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
-        <meta name="csrf-token" content="{{ csrf_token() }}">
+<head>
+    @include('layouts.head', ['title' => (isset($title) ? $title.' | ' : '').config('app.name')])
+    @stack('styles')
+</head>
+<body class="antialiased">
+    @php $isAdmin = Auth::user()->isAdmin(); @endphp
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+    <div class="flex min-h-screen flex-col">
+        @include('layouts.navigation')
 
-        <!-- Scripts & Styles -->
-        <style>
-            [x-cloak] { display: none !important; }
-        </style>
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-        @stack('styles')
-    </head>
-    <body class="font-sans antialiased text-brand-text">
-        <div class="min-h-screen bg-brand-bg">
-            @include('layouts.navigation')
+        @isset($header)
+            <header class="border-b border-slate-200 bg-white">
+                <div class="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
+                    {{ $header }}
+                </div>
+            </header>
+        @endisset
 
-            <!-- Page Heading -->
-            @if (isset($header))
-                <header class="border-b border-brand-border/80 bg-white">
-                    <div class="max-w-7xl mx-auto py-4 px-4 sm:px-6 lg:px-8">
-                        {{ $header }}
-                    </div>
-                </header>
-            @endif
+        {{-- Ruang kosong di bawah supaya isi halaman tidak tertutup menu bawah --}}
+        <main @class(['flex-1', 'pb-10' => $isAdmin, 'pb-36' => ! $isAdmin])>
+            {{ $slot }}
+        </main>
+    </div>
 
-            <!-- Page Content -->
-            <main class="pb-10 page-enter">
-                {{ $slot }}
-            </main>
-        </div>
-        @stack('scripts')
-    </body>
+    @unless ($isAdmin)
+        <x-bottom-nav />
+    @endunless
+
+    @stack('scripts')
+</body>
 </html>

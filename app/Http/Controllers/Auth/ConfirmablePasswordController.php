@@ -38,7 +38,7 @@ class ConfirmablePasswordController extends Controller
             ]);
 
             throw ValidationException::withMessages([
-                'password' => 'Password yang Anda masukkan salah.',
+                'password' => 'Password yang kamu masukkan salah.',
             ]);
         }
 
