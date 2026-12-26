@@ -29,9 +29,12 @@ class RouteServiceProvider extends ServiceProvider
         });
 
         $this->routes(function () {
-            Route::middleware('api')
-                ->prefix('api')
-                ->group(base_path('routes/api.php'));
+            // routes/api.php is not in the repository yet, so load it only when it exists.
+            if (file_exists(base_path('routes/api.php'))) {
+                Route::middleware('api')
+                    ->prefix('api')
+                    ->group(base_path('routes/api.php'));
+            }
 
             Route::middleware('web')
                 ->group(base_path('routes/web.php'));
