@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Language;
+use App\Models\User;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
@@ -23,6 +24,15 @@ Artisan::command('inspire', function () {
 // Dijalankan hosting setiap deploy: memperbarui tabel, lalu mengisi materi dan admin hanya kalau masih kosong.
 Artisan::command('sprechly:setup', function () {
     $this->call('migrate', ['--force' => true]);
+
+    // Membetulkan email lama yang terlanjur tersimpan dengan huruf besar, supaya bisa dipakai login
+    foreach (User::whereRaw('email <> lower(email)')->get() as $user) {
+        if (User::where('email', strtolower($user->email))->whereKeyNot($user->id)->exists()) {
+            $this->warn("Akun #{$user->id} dilewati: emailnya sama dengan akun lain.");
+        } else {
+            $user->update(['email' => $user->email]);
+        }
+    }
 
     if (Language::exists()) {
         $this->info('Data sudah ada, tidak diisi ulang.');

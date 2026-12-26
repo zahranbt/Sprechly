@@ -32,7 +32,7 @@ class DatabaseSeeder extends Seeder
         $online = app()->isProduction();
 
         User::updateOrCreate(
-            ['email' => $online ? config('sprechly.admin.email') : 'admin@sprechly.test'],
+            ['email' => $online ? strtolower(trim(config('sprechly.admin.email'))) : 'admin@sprechly.test'],
             [
                 'name' => 'Sprechly Admin',
                 'password' => Hash::make($online ? config('sprechly.admin.password') : 'password'),

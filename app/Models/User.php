@@ -64,6 +64,14 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
     /**
+     * Email selalu disimpan dengan huruf kecil, karena login mencarinya dengan huruf kecil.
+     */
+    public function setEmailAttribute(string $value): void
+    {
+        $this->attributes['email'] = strtolower(trim($value));
+    }
+
+    /**
      * Check if user can login
      */
     public function canLogin(): bool
