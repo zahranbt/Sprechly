@@ -94,8 +94,8 @@ npm run dev
 
 - Email: `admin@sprechly.test`
 - Password: `admin@sprechly.test`
-- Email: `user1@test.com`
-- Password: `password1`
+- Email: `user2@test.com`
+- Password: `password2`
 
 ## Gemini API
 
