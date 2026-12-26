@@ -93,4 +93,4 @@ We are continuing the project with one small feature: a practice partner for Eng
 
 ## License
 
-© 2026 Sprechly team. All rights reserved. You are welcome to read this code and learn from it, but please ask us before you copy, publish, or sell any part of it.
+© 2026 Sprechly team. All rights reserved. You are welcome to read this code and learn from it, but please ask us before you copy, publish, or sell any part of it. See [LICENSE](LICENSE).
