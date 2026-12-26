@@ -39,8 +39,8 @@
                 <div class="card-surface p-4 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between">
-                            <h3 class="font-display text-xl font-bold flex items-center gap-2">
-                                📚 Rekapitulasi Materi
+                            <h3 class="font-display text-xl font-bold text-slate-900">
+                                Rekapitulasi Materi
                             </h3>
                             <span class="text-xs font-semibold px-2.5 py-1 bg-brand-primary/10 text-brand-primary rounded-full">
                                 {{ $stats['completedMaterialsCount'] ?? 0 }} / {{ $stats['totalMaterialsCount'] ?? 0 }} Selesai
@@ -61,8 +61,8 @@
                                 <span>Progres Materi</span>
                                 <span>{{ $matPercent }}%</span>
                             </div>
-                            <div class="w-full bg-brand-border/40 rounded-full h-2.5">
-                                <div class="bg-[#1b3358] h-2.5 rounded-full" style="width: {{ $matPercent }}%"></div>
+                            <div class="w-full bg-brand-border/40 rounded-full h-2.5 overflow-hidden">
+                                <div class="bg-[#1b3358] h-2.5 rounded-full transition-all duration-500 ease-out" style="width: {{ $matPercent }}%"></div>
                             </div>
                         </div>
                     </div>
@@ -80,8 +80,8 @@
                 <div class="card-surface p-4 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between">
-                            <h3 class="font-display text-xl font-bold flex items-center gap-2">
-                                📝 Rekapitulasi Quizzes
+                            <h3 class="font-display text-xl font-bold text-slate-900">
+                                Rekapitulasi Quizzes
                             </h3>
                             <span class="text-xs font-semibold px-2.5 py-1 bg-emerald-100 text-emerald-700 rounded-full">
                                 {{ $stats['completedQuizzesCount'] ?? 0 }} / {{ $stats['totalQuizzesCount'] ?? 0 }} Dikerjakan
@@ -102,8 +102,8 @@
                                 <span>Progres Quiz</span>
                                 <span>{{ $quizPercent }}%</span>
                             </div>
-                            <div class="w-full bg-brand-border/40 rounded-full h-2.5">
-                                <div class="bg-[#1b3358] h-2.5 rounded-full" style="width: {{ $quizPercent }}%"></div>
+                            <div class="w-full bg-brand-border/40 rounded-full h-2.5 overflow-hidden">
+                                <div class="bg-[#1b3358] h-2.5 rounded-full transition-all duration-500 ease-out" style="width: {{ $quizPercent }}%"></div>
                             </div>
                         </div>
                     </div>
@@ -134,27 +134,27 @@
                     </div>
                 </div>
 
-                <div class="card-surface p-4">
+                <div class="card-surface p-5">
                     <h3 class="font-display text-xl font-bold">Quick Access</h3>
                     <div class="mt-4 grid gap-3">
-                        <a href="{{ route('leaderboard') }}" class="inline-flex justify-center rounded-xl border border-brand-border px-4 py-2 text-sm font-semibold hover:bg-brand-bg">
-                            🏆 Lihat Leaderboard
+                        <a href="{{ route('leaderboard') }}" class="btn-secondary w-full text-sm">
+                            Lihat Leaderboard
                         </a>
-                        <a href="{{ route('ai.index') }}" class="inline-flex justify-center rounded-xl border border-brand-border px-4 py-2 text-sm font-semibold hover:bg-brand-bg">
-                            🤖 Buka AI Assistant
+                        <a href="{{ route('ai.index') }}" class="btn-secondary w-full text-sm">
+                            Buka AI Assistant
                         </a>
                     </div>
 
                     <form method="POST" action="{{ route('dashboard.preferences') }}" class="mt-6 space-y-3 border-t border-brand-border pt-4">
                         @csrf
                         <h4 class="font-semibold">Pengaturan Bahasa Dipelajari</h4>
-                        <select name="language_id" class="w-full rounded-xl border-brand-border" required>
+                        <select name="language_id" class="input-pill" required>
                             <option value="">Pilih bahasa target</option>
                             @foreach($languages as $language)
                                 <option value="{{ $language->id }}" @if($preferredLanguage && $preferredLanguage->language_id === $language->id) selected @endif>{{ $language->name }}</option>
                             @endforeach
                         </select>
-                        <select name="target_level" class="w-full rounded-xl border-brand-border" required>
+                        <select name="target_level" class="input-pill" required>
                             @foreach(['Beginner','Intermediate','Advanced'] as $level)
                                 <option value="{{ $level }}" @selected($user->proficiency_level === $level)>{{ $level }}</option>
                             @endforeach

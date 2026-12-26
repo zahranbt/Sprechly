@@ -31,7 +31,7 @@
                 font-size: 0.75rem;
             }
             .dataTables_wrapper .dataTables_paginate .paginate_button.current {
-                background: #4F46E5 !important;
+                background: #1b3358 !important;
                 color: white !important;
                 border: none;
             }

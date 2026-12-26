@@ -12,6 +12,7 @@
             [x-cloak] { display: none !important; }
         </style>
         @vite(['resources/css/app.css', 'resources/js/app.js'])
+        @stack('styles')
     </head>
     <body class="font-sans antialiased text-brand-text">
         <div class="min-h-screen bg-brand-bg">
@@ -19,7 +20,7 @@
 
             <!-- Page Heading -->
             @if (isset($header))
-                <header class="border-b border-brand-border/70 bg-white/90 backdrop-blur-md">
+                <header class="border-b border-brand-border/80 bg-white">
                     <div class="max-w-7xl mx-auto py-4 px-4 sm:px-6 lg:px-8">
                         {{ $header }}
                     </div>
@@ -27,9 +28,10 @@
             @endif
 
             <!-- Page Content -->
-            <main class="pb-10">
+            <main class="pb-10 page-enter">
                 {{ $slot }}
             </main>
         </div>
+        @stack('scripts')
     </body>
 </html>

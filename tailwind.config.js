@@ -25,17 +25,17 @@ export default {
                 },
             },
             fontFamily: {
-                sans: ['"Plus Jakarta Sans"', ...defaultTheme.fontFamily.sans],
-                display: ['"Space Grotesk"', ...defaultTheme.fontFamily.sans],
+                sans: ['"Source Sans 3"', ...defaultTheme.fontFamily.sans],
+                display: ['"Source Sans 3"', ...defaultTheme.fontFamily.sans],
             },
             keyframes: {
                 'fade-up': {
-                    '0%': { opacity: '0', transform: 'translateY(18px)' },
+                    '0%': { opacity: '0', transform: 'translateY(12px)' },
                     '100%': { opacity: '1', transform: 'translateY(0)' },
                 },
             },
             animation: {
-                'fade-up': 'fade-up 0.55s ease-out forwards',
+                'fade-up': 'fade-up 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards',
             },
         },
     },

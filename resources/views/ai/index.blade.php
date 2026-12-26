@@ -88,8 +88,8 @@
             user-select: none;
         }
 
-        .session-item:hover { background: rgba(99,102,241,.08); }
-        .session-item.active { background: rgba(99,102,241,.15); }
+        .session-item:hover { background: rgba(27, 51, 88, 0.06); }
+        .session-item.active { background: rgba(27, 51, 88, 0.12); }
 
         .session-item .session-title {
             flex: 1;
@@ -175,20 +175,20 @@
         .msg-row.user .msg-avatar {
             order: 2;
             margin-left: 8px;
-            background: #6366f1;
+            background: #1b3358;
             color: #fff;
         }
 
         .msg-row.assistant .msg-avatar {
             margin-right: 8px;
-            background: linear-gradient(135deg, #6366f1, #8b5cf6);
-            color: #fff;
+            background: #e5ad41;
+            color: #1b3358;
         }
 
         .msg-bubble {
             max-width: 75%;
             padding: 10px 14px;
-            border-radius: 16px;
+            border-radius: 18px;
             font-size: 14px;
             line-height: 1.6;
             word-break: break-word;
@@ -196,7 +196,7 @@
         }
 
         .msg-row.user .msg-bubble {
-            background: #6366f1;
+            background: #1b3358;
             color: #fff;
             border-bottom-right-radius: 4px;
         }
@@ -278,7 +278,7 @@
             transition: border-color .2s;
         }
 
-        #input-wrap:focus-within { border-color: #6366f1; }
+        #input-wrap:focus-within { border-color: #1b3358; }
 
         #msg-input {
             flex: 1;

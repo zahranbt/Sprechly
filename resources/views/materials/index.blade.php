@@ -6,7 +6,7 @@
     <div class="py-10">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <form method="GET" class="card-surface p-4 grid md:grid-cols-4 gap-3">
-                <select name="language" class="rounded-xl border-brand-border">
+                <select name="language" class="input-pill">
                     <option value="">Semua Bahasa</option>
                     @foreach($languages as $language)
                         <option value="{{ $language->code }}" @selected(request('language') === $language->code)>
@@ -14,13 +14,13 @@
                         </option>
                     @endforeach
                 </select>
-                <select name="level" class="rounded-xl border-brand-border">
+                <select name="level" class="input-pill">
                     <option value="">Semua Level</option>
                     @foreach(['Beginner','Intermediate','Advanced'] as $level)
                         <option value="{{ $level }}" @selected(request('level') === $level)>{{ $level }}</option>
                     @endforeach
                 </select>
-                <select name="category" class="rounded-xl border-brand-border">
+                <select name="category" class="input-pill">
                     <option value="">Semua Kategori</option>
                     @foreach(['Vocabulary','Grammar','Reading','Listening','Conversation','Pronunciation'] as $category)
                         <option value="{{ $category }}" @selected(request('category') === $category)>{{ $category }}</option>

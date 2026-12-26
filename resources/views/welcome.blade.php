@@ -3,386 +3,371 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>SprechlyID: Platform Belajar Bahasa Asing Modern Berbasis AI</title>
-    <meta name="description" content="Kuasai 5 bahasa dunia secara terstruktur dengan materi interaktif, kuis adaptif, gamifikasi XP dan streak, serta asisten AI tutor untuk percakapan nyata.">
-    
-    <!-- Fonts -->
+    <title>SprechlyID: Platform Belajar Bahasa Asing Terstruktur</title>
+    <meta name="description" content="Pelajari 5 bahasa dunia dengan materi bertingkat, kuis adaptif, gamifikasi XP dan streak, serta asisten AI tutor untuk percakapan nyata.">
+
     <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800|space-grotesk:600,700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.bunny.net/css?family=source-sans-3:400,500,600,700&display=swap" rel="stylesheet" />
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <style>
         body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif;
             background-color: #f8fafc;
-            color: #0f172a;
+            color: #1e293b;
         }
-        .heading-font {
-            font-family: 'Space Grotesk', sans-serif;
-        }
-        .bg-mesh {
-            background-image: 
-                radial-gradient(at 0% 0%, rgba(27, 51, 88, 0.08) 0px, transparent 50%),
-                radial-gradient(at 100% 0%, rgba(27, 51, 88, 0.06) 0px, transparent 50%),
-                radial-gradient(at 50% 100%, rgba(27, 51, 88, 0.04) 0px, transparent 50%);
-        }
-        .card-clean {
+        .program-card {
             background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 1rem;
-            transition: all 0.2s ease-in-out;
+            border: 1px solid #cbd5e1;
+            border-radius: 20px;
+            box-shadow: 0 8px 18px rgba(27, 51, 88, 0.04);
+            transition: border-color 220ms ease, box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1), transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
         }
-        .card-clean:hover {
-            border-color: #cbd5e1;
-            box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.06);
+        .program-card:hover {
+            border-color: rgba(27, 51, 88, 0.35);
+            box-shadow: 0 14px 28px rgba(27, 51, 88, 0.08);
             transform: translateY(-2px);
         }
     </style>
 </head>
-<body class="antialiased bg-mesh min-h-screen selection:bg-[#1b3358] selection:text-white">
+<body class="antialiased min-h-screen selection:bg-[#1b3358] selection:text-white">
 
-    <!-- NAVBAR -->
-    <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-slate-200/80">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+    <!-- Navbar -->
+    <header class="sticky top-0 z-40 bg-white border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
             <a href="/" class="flex items-center gap-2.5 group">
-                <img src="{{ asset('images/logo.webp') }}" alt="Sprechly.id Logo" width="36" height="36" style="width: 36px; height: 36px; object-fit: contain;" class="rounded-lg shadow-sm group-hover:scale-105 transition-transform duration-200" />
-                <span class="text-lg font-bold text-[#e5ad41] heading-font">
-                    Sprechly.id
-                </span>
+                <img src="{{ asset('images/logo.webp') }}" alt="Sprechly.id Logo" width="36" height="36" class="w-9 h-9 rounded-lg object-contain shadow-sm group-hover:scale-105 transition-transform duration-200" />
+                <span class="text-lg font-bold text-[#e5ad41] tracking-tight">Sprechly.id</span>
             </a>
 
-            <!-- Navigation Links -->
-            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
-                <a href="#fitur" class="hover:text-[#e5ad41] transition">Fitur</a>
-                <a href="#bahasa" class="hover:text-[#e5ad41] transition">Bahasa</a>
-                <a href="#cara-kerja" class="hover:text-[#e5ad41] transition">Cara Kerja</a>
+            <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+                <a href="#bahasa" class="py-2 hover:text-[#1b3358] transition-colors">Jalur Bahasa</a>
+                <a href="#kurikulum" class="py-2 hover:text-[#1b3358] transition-colors">Kurikulum &amp; AI Tutor</a>
+                <a href="#alur" class="py-2 hover:text-[#1b3358] transition-colors">Cara Belajar</a>
             </nav>
 
-            <!-- Actions -->
-            <div class="flex items-center gap-3">
+            <div class="flex items-center gap-2.5">
                 @auth
-                    <a href="{{ route('dashboard') }}" class="inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-white bg-[#1b3358] hover:bg-[#12223c] rounded-lg shadow-sm transition">
-                        Dashboard
+                    <a href="{{ route('dashboard') }}" class="btn-primary text-sm">
+                        Buka Dashboard
                     </a>
                 @else
-                    <a href="{{ route('login') }}" class="text-sm font-semibold text-slate-600 hover:text-[#e5ad41] px-3 py-2 transition">
+                    <a href="{{ route('login') }}" class="btn-secondary text-sm">
                         Masuk
                     </a>
-                    <a href="{{ route('register') }}" class="inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-white bg-[#1b3358] hover:bg-[#12223c] rounded-lg shadow-sm transition">
-                        Mulai Belajar
+                    <a href="{{ route('register') }}" class="btn-primary text-sm">
+                        Daftar Gratis
                     </a>
                 @endauth
             </div>
         </div>
     </header>
 
-    <!-- HERO SECTION -->
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-10 lg:pt-20 lg:pb-24">
-        <div class="grid lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-            
-            <!-- Left Column: Copywriting -->
-            <div class="lg:col-span-7 text-center lg:text-left">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#1b3358]/5 text-[#1b3358] border border-[#1b3358]/20 mb-4">
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#1b3358]"></span>
-                    Platform Belajar Bahasa Berbasis AI
-                </div>
+    <main>
+        <!-- Hero Section -->
+        <section class="bg-white border-b border-slate-200">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 lg:py-20">
+                <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    <div class="lg:col-span-7 page-enter">
+                        <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-slate-900 leading-[1.08]">
+                            Kuasai Bahasa Asing dengan Kurikulum Terstruktur.
+                        </h1>
 
-                <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 heading-font leading-[1.15]">
-                    Kuasai Bahasa Asing Lebih Cepat.
-                </h1>
+                        <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
+                            Bangun kemampuan membaca, tata bahasa, dan percakapan nyata secara bertahap melalui materi terkurasi, kuis adaptif, serta pendampingan AI Tutor dalam 5 bahasa dunia.
+                        </p>
 
-                <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl mx-auto lg:mx-0">
-                    Pelajari 5 bahasa dunia dengan materi bertingkat, kuis interaktif, gamifikasi XP harian, serta AI Tutor cerdas untuk melatih percakapan nyata kapan saja.
-                </p>
+                        <div class="mt-7 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                            @auth
+                                <a href="{{ route('dashboard') }}" class="btn-primary text-base px-7">
+                                    Lanjutkan Belajar
+                                </a>
+                            @else
+                                <a href="{{ route('register') }}" class="btn-primary text-base px-7">
+                                    Mulai Sekarang, Gratis
+                                </a>
+                            @endauth
+                            <a href="#bahasa" class="btn-secondary text-base px-7">
+                                Jelajahi Jalur Bahasa
+                            </a>
+                        </div>
 
-                <!-- CTA Buttons -->
-                <div class="mt-5 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
-                    <a href="{{ route('register') }}" class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-white bg-[#1b3358] hover:bg-[#12223c] rounded-xl shadow-sm transition">
-                        Mulai Sekarang, Gratis
-                    </a>
-                    <a href="#fitur" class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 rounded-xl transition">
-                        Pelajari Fitur
-                    </a>
-                </div>
-
-                <!-- Simple Trust Metrics -->
-                <div class="mt-6 pt-5 border-t border-slate-200/80 grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0 text-left">
-                    <div>
-                        <p class="text-2xl font-bold text-slate-900 heading-font">5</p>
-                        <p class="text-xs text-slate-500 mt-0.5">Bahasa Dunia</p>
-                    </div>
-                    <div>
-                        <p class="text-2xl font-bold text-slate-900 heading-font">50+</p>
-                        <p class="text-xs text-slate-500 mt-0.5">Modul Materi</p>
-                    </div>
-                    <div>
-                        <p class="text-2xl font-bold text-[#1b3358] heading-font">AI</p>
-                        <p class="text-xs text-slate-500 mt-0.5">Tutor Personal</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Right Column: Clean Product Mockup -->
-            <div class="lg:col-span-5">
-                <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
-                    <!-- Mockup Header -->
-                    <div class="flex items-center justify-between pb-4 border-b border-slate-100 mb-4">
-                        <div class="flex items-center gap-2.5">
-                            <div class="w-8 h-8 rounded-full bg-[#1b3358]/10 text-[#1b3358] flex items-center justify-center font-bold text-xs">
-                                🤖
+                        <dl class="mt-8 pt-6 border-t border-slate-200 grid grid-cols-3 gap-6 max-w-lg">
+                            <div>
+                                <dt class="text-xs font-semibold uppercase tracking-wide text-slate-500">Bahasa Tersedia</dt>
+                                <dd class="mt-1 text-2xl font-bold text-slate-900">5 Bahasa</dd>
                             </div>
                             <div>
-                                <p class="text-xs font-bold text-slate-800">Sprechly AI Tutor</p>
-                                <p class="text-[11px] text-slate-400">Japanese Conversation Mode</p>
+                                <dt class="text-xs font-semibold uppercase tracking-wide text-slate-500">Tingkatan Materi</dt>
+                                <dd class="mt-1 text-2xl font-bold text-slate-900">3 Level</dd>
+                            </div>
+                            <div>
+                                <dt class="text-xs font-semibold uppercase tracking-wide text-slate-500">Mode AI Tutor</dt>
+                                <dd class="mt-1 text-2xl font-bold text-[#1b3358]">4 Mode</dd>
+                            </div>
+                        </dl>
+                    </div>
+
+                    <!-- Product Preview Card -->
+                    <div class="lg:col-span-5 reveal-item">
+                        <div class="program-card p-6">
+                            <div class="flex items-center justify-between pb-4 border-b border-slate-200">
+                                <div>
+                                    <p class="text-xs font-semibold uppercase tracking-wide text-[#1b3358]">Pratinjau Sesi AI Tutor</p>
+                                    <p class="text-base font-bold text-slate-900 mt-0.5">Japanese Conversation</p>
+                                </div>
+                                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-[#1b3358]/10 text-[#1b3358]">
+                                    Beginner
+                                </span>
+                            </div>
+
+                            <div class="space-y-3 text-sm leading-relaxed my-5">
+                                <div class="bg-[#f8fafc] border border-slate-200 rounded-2xl p-3.5 text-slate-700">
+                                    <p class="text-xs font-bold text-slate-900 mb-1">Tutor</p>
+                                    <p>"Ohayou gozaimasu! Bagaimana kabarmu hari ini? Coba balas dalam bahasa Jepang."</p>
+                                </div>
+                                <div class="bg-[#1b3358] text-white rounded-2xl p-3.5 ml-6">
+                                    <p class="text-xs font-semibold text-[#e5ad41] mb-1">Anda</p>
+                                    <p>"Genki desu! Kyou mo ganbarimasu."</p>
+                                </div>
+                                <div class="bg-[#f8fafc] border border-slate-200 rounded-2xl p-3.5 text-slate-700">
+                                    <p class="text-xs font-bold text-[#1b3358] mb-1">Evaluasi Tata Bahasa</p>
+                                    <p>Struktur kalimat dan pemilihan kosakata sudah natural untuk percakapan pagi hari.</p>
+                                </div>
+                            </div>
+
+                            <div class="pt-4 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
+                                <span>Tersedia mode Roleplay &amp; Grammar Correction</span>
+                                <span class="font-semibold text-[#1b3358]">Real-time</span>
                             </div>
                         </div>
-                        <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200/60">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Online
-                        </span>
-                    </div>
-
-                    <!-- Mockup Chat Stream -->
-                    <div class="space-y-3 text-xs leading-relaxed mb-4">
-                        <div class="bg-slate-50 border border-slate-100 rounded-xl p-3 text-slate-700">
-                            <p class="font-semibold text-slate-900 mb-1">🇯🇵 Sapaan Pagi</p>
-                            <p>Tutor: <em>"Ohayou gozaimasu! Bagaimana kabarmu hari ini? Coba balas dalam bahasa Jepang ya!"</em></p>
-                        </div>
-                        <div class="bg-[#1b3358] text-white rounded-xl p-3 ml-4">
-                            <p>Kamu: <em>"Genki desu! Kyou mo ganbarimasu."</em></p>
-                        </div>
-                        <div class="bg-slate-50 border border-slate-100 rounded-xl p-3 text-slate-700">
-                            <p class="text-[#1b3358] font-semibold mb-0.5">✨ Feedback Instan:</p>
-                            <p><em>"Hebat! Tata bahasa dan pilihan kosakata kamu sudah tepat dan terdengar natural."</em></p>
-                        </div>
-                    </div>
-
-                    <!-- Progress Bar in Mockup -->
-                    <div class="pt-3 border-t border-slate-100">
-                        <div class="flex justify-between text-[11px] text-slate-500 mb-1.5 font-medium">
-                            <span>🔥 Streak Harian: 7 Hari</span>
-                            <span class="text-[#1b3358] font-semibold">+25 XP diraih</span>
-                        </div>
-                        <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
-                            <div class="bg-[#1b3358] h-full rounded-full" style="width: 70%"></div>
-                        </div>
                     </div>
                 </div>
             </div>
+        </section>
 
-        </div>
-    </section>
-
-    <!-- FITUR UTAMA -->
-    <section id="fitur" class="py-10 bg-white border-y border-slate-200/80">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6">
-            <div class="text-center max-w-2xl mx-auto mb-7">
-                <span class="text-xs font-semibold uppercase tracking-wider text-[#1b3358]">Fitur Utama</span>
-                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 heading-font mt-2">
-                    Semua yang Kamu Butuhkan untuk Mahir
-                </h2>
-                <p class="text-sm text-slate-500 mt-2">
-                    Dirancang dengan metode pembelajaran terpadu untuk hasil yang nyata dan konsisten.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
-                <!-- Card 1 -->
-                <div class="card-clean p-4">
-                    <div class="w-8 h-8 rounded-lg bg-[#1b3358]/10 text-[#1b3358] flex items-center justify-center mb-3">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
-                        </svg>
+        <!-- Language Pathways Catalog -->
+        <section id="bahasa" class="py-12 lg:py-16">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 reveal-item">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">
+                            Pilih Jalur Bahasa Anda
+                        </h2>
+                        <p class="text-base text-slate-600 mt-1.5 max-w-2xl">
+                            Setiap bahasa disusun dari tingkat Beginner, Intermediate, hingga Advanced dengan materi dan kuis terintegrasi.
+                        </p>
                     </div>
-                    <h3 class="text-sm font-bold text-slate-900 heading-font mb-1">Materi Bertingkat</h3>
-                    <p class="text-xs text-slate-500 leading-relaxed">
-                        Kurikulum terstruktur mulai dari level pemula hingga mahir mencakup kosakata, tata bahasa, dan contoh aplikatif.
-                    </p>
+                    <a href="{{ route('register') }}" class="text-sm font-semibold text-[#1b3358] hover:underline self-start md:self-auto">
+                        Buat akun untuk mulai
+                    </a>
                 </div>
 
-                <!-- Card 2 -->
-                <div class="card-clean p-4">
-                    <div class="w-8 h-8 rounded-lg bg-[#1b3358]/10 text-[#1b3358] flex items-center justify-center mb-3">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                        </svg>
-                    </div>
-                    <h3 class="text-sm font-bold text-slate-900 heading-font mb-1">Kuis Interaktif</h3>
-                    <p class="text-xs text-slate-500 leading-relaxed">
-                        Evaluasi pemahaman secara instan melalui latihan soal adaptif lengkap dengan pembahasan mendalam.
-                    </p>
-                </div>
-
-                <!-- Card 3 -->
-                <div class="card-clean p-4">
-                    <div class="w-8 h-8 rounded-lg bg-[#1b3358]/10 text-[#1b3358] flex items-center justify-center mb-3">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
-                        </svg>
-                    </div>
-                    <h3 class="text-sm font-bold text-slate-900 heading-font mb-1">AI Personal Tutor</h3>
-                    <p class="text-xs text-slate-500 leading-relaxed">
-                        Latihan percakapan 2 arah, koreksi tata bahasa otomatis, dan simulasi roleplay percakapan sehari-hari.
-                    </p>
-                </div>
-
-                <!-- Card 4 -->
-                <div class="card-clean p-4">
-                    <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center mb-3">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                        </svg>
-                    </div>
-                    <h3 class="text-sm font-bold text-slate-900 heading-font mb-1">Gamifikasi &amp; Streak</h3>
-                    <p class="text-xs text-slate-500 leading-relaxed">
-                        Kumpulkan XP, pertahankan streak belajar harian, dan raih pencapaian badge untuk menjaga motivasi.
-                    </p>
-                </div>
-
-                <!-- Card 5 -->
-                <div class="card-clean p-4">
-                    <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
-                        </svg>
-                    </div>
-                    <h3 class="text-sm font-bold text-slate-900 heading-font mb-1">Leaderboard Global</h3>
-                    <p class="text-xs text-slate-500 leading-relaxed">
-                        Pantau peringkat belajarmu dan berkompetisi secara positif dengan komunitas pembelajar lainnya.
-                    </p>
-                </div>
-
-                <!-- Card 6 -->
-                <div class="card-clean p-4">
-                    <div class="w-8 h-8 rounded-lg bg-violet-50 text-violet-600 flex items-center justify-center mb-3">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                        </svg>
-                    </div>
-                    <h3 class="text-sm font-bold text-slate-900 heading-font mb-1">Pantau Progres</h3>
-                    <p class="text-xs text-slate-500 leading-relaxed">
-                        Dashboard analitik ringkas untuk melacak jumlah materi yang diselesaikan dan perkembangan kemampuanmu.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- BAHASA YANG TERSEDIA -->
-    <section id="bahasa" class="py-10">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6">
-            <div class="text-center max-w-2xl mx-auto mb-6">
-                <span class="text-xs font-semibold uppercase tracking-wider text-[#1b3358]">Pilihan Bahasa</span>
-                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 heading-font mt-2">
-                    5 Bahasa Dunia Siap Dipelajari
-                </h2>
-                <p class="text-sm text-slate-500 mt-2">
-                    Pilih bahasa yang ingin kamu kuasai dan mulai dari level yang sesuai.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-5 gap-2 sm:gap-3">
                 @php
                     $languages = [
-                        ['flag' => '🇺🇸', 'name' => 'English', 'native' => 'English'],
-                        ['flag' => '🇨🇳', 'name' => 'Mandarin', 'native' => '中文'],
-                        ['flag' => '🇰🇷', 'name' => 'Korean', 'native' => '한국어'],
-                        ['flag' => '🇩🇪', 'name' => 'German', 'native' => 'Deutsch'],
-                        ['flag' => '🇯🇵', 'name' => 'Japanese', 'native' => '日本語'],
+                        ['code' => 'EN', 'name' => 'English', 'native' => 'English', 'focus' => 'Business, Academic & Daily Conversation'],
+                        ['code' => 'ZH', 'name' => 'Mandarin', 'native' => '中文', 'focus' => 'Pinyin, Nada & Kosakata Harian'],
+                        ['code' => 'KO', 'name' => 'Korean', 'native' => '한국어', 'focus' => 'Hangeul, Tata Bahasa & Konteks Sosial'],
+                        ['code' => 'DE', 'name' => 'German', 'native' => 'Deutsch', 'focus' => 'Struktur Kalimat, Artikel & Profesional'],
+                        ['code' => 'JA', 'name' => 'Japanese', 'native' => '日本語', 'focus' => 'Kana, Keigo & Percakapan Situasional'],
                     ];
                 @endphp
 
-                @foreach($languages as $lang)
-                    <div class="card-clean p-3 text-center cursor-default">
-                        <span class="text-2xl block mb-1.5">{{ $lang['flag'] }}</span>
-                        <p class="text-xs font-bold text-slate-800">{{ $lang['name'] }}</p>
-                        <p class="text-[10px] text-slate-400 mt-0.5">{{ $lang['native'] }}</p>
-                    </div>
-                @endforeach
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                    @foreach($languages as $lang)
+                        <div class="program-card p-5 flex flex-col justify-between reveal-item">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#1b3358] text-white text-xs font-bold tracking-wider">
+                                        {{ $lang['code'] }}
+                                    </span>
+                                    <span class="text-sm font-semibold text-[#e5ad41]">{{ $lang['native'] }}</span>
+                                </div>
+                                <h3 class="text-lg font-bold text-slate-900">{{ $lang['name'] }}</h3>
+                                <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">{{ $lang['focus'] }}</p>
+                            </div>
+                            <p class="mt-4 pt-3 border-t border-slate-100 text-xs font-semibold text-[#1b3358]">
+                                Beginner • Intermediate • Advanced
+                            </p>
+                        </div>
+                    @endforeach
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- CARA KERJA -->
-    <section id="cara-kerja" class="py-10 bg-white border-y border-slate-200/80">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6">
-            <div class="text-center max-w-2xl mx-auto mb-7">
-                <span class="text-xs font-semibold uppercase tracking-wider text-[#1b3358]">Alur Belajar</span>
-                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 heading-font mt-2">
-                    Mulai Belajar dalam 3 Langkah Mudah
-                </h2>
-            </div>
-
-            <div class="grid md:grid-cols-3 gap-5">
-                <!-- Step 1 -->
-                <div class="text-center md:text-left">
-                    <div class="w-8 h-8 rounded-lg bg-[#1b3358] text-white font-bold text-sm flex items-center justify-center mb-4 mx-auto md:mx-0">
-                        1
-                    </div>
-                    <h3 class="text-base font-bold text-slate-900 heading-font mb-1.5">Buat Akun Gratis</h3>
-                    <p class="text-xs text-slate-500 leading-relaxed">
-                        Registrasi cepat tanpa memerlukan kartu kredit. Tentukan bahasa pertama yang ingin kamu pelajari.
+        <!-- Asymmetric Curriculum & AI Tutor Showcase -->
+        <section id="kurikulum" class="py-12 lg:py-16 bg-white border-y border-slate-200">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="max-w-2xl mb-8 reveal-item">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">
+                        Sistem Belajar Terpadu
+                    </h2>
+                    <p class="text-base text-slate-600 mt-1.5">
+                        Menggabungkan pemahaman konsep, evaluasi objektif, dan praktik percakapan aktif dalam satu alur.
                     </p>
                 </div>
 
-                <!-- Step 2 -->
-                <div class="text-center md:text-left">
-                    <div class="w-8 h-8 rounded-lg bg-[#1b3358] text-white font-bold text-sm flex items-center justify-center mb-4 mx-auto md:mx-0">
-                        2
-                    </div>
-                    <h3 class="text-base font-bold text-slate-900 heading-font mb-1.5">Pelajari Materi &amp; Kuis</h3>
-                    <p class="text-xs text-slate-500 leading-relaxed">
-                        Akses modul terstruktur, pelajari kosakata baru, dan selesaikan kuis untuk menguji pemahaman.
-                    </p>
-                </div>
+                <div class="grid lg:grid-cols-12 gap-6">
+                    <!-- Flagship AI Tutor Card -->
+                    <div class="lg:col-span-7 program-card p-6 sm:p-8 bg-[#f8fafc] reveal-item flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block text-xs font-bold uppercase tracking-wider text-[#1b3358] mb-2">
+                                AI Personal Tutor
+                            </span>
+                            <h3 class="text-2xl font-bold text-slate-900">
+                                Latih Percakapan &amp; Koreksi Tulisan Secara Langsung
+                            </h3>
+                            <p class="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
+                                Sesi percakapan multi-turn menyimpan konteks belajar Anda sehingga AI Tutor dapat menyesuaikan gaya bahasa sesuai kebutuhan.
+                            </p>
 
-                <!-- Step 3 -->
-                <div class="text-center md:text-left">
-                    <div class="w-8 h-8 rounded-lg bg-[#1b3358] text-white font-bold text-sm flex items-center justify-center mb-4 mx-auto md:mx-0">
-                        3
+                            <div class="grid sm:grid-cols-2 gap-3 mt-6">
+                                <div class="bg-white border border-slate-200 rounded-xl p-3.5">
+                                    <p class="text-sm font-bold text-slate-900">AI Conversation</p>
+                                    <p class="text-xs text-slate-600 mt-1">Dialog santai sehari-hari dengan contoh idiom dan tips kultural.</p>
+                                </div>
+                                <div class="bg-white border border-slate-200 rounded-xl p-3.5">
+                                    <p class="text-sm font-bold text-slate-900">Grammar Correction</p>
+                                    <p class="text-xs text-slate-600 mt-1">Analisis kesalahan tata bahasa beserta penjelasan aturan yang ringkas.</p>
+                                </div>
+                                <div class="bg-white border border-slate-200 rounded-xl p-3.5">
+                                    <p class="text-sm font-bold text-slate-900">AI Writing Correction</p>
+                                    <p class="text-xs text-slate-600 mt-1">Perbaikan struktur kalimat, kosakata, dan alternatif yang lebih natural.</p>
+                                </div>
+                                <div class="bg-white border border-slate-200 rounded-xl p-3.5">
+                                    <p class="text-sm font-bold text-slate-900">AI Roleplay</p>
+                                    <p class="text-xs text-slate-600 mt-1">Simulasi situasi nyata seperti wawancara kerja, restoran, dan perjalanan.</p>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <h3 class="text-base font-bold text-slate-900 heading-font mb-1.5">Praktik dengan AI Tutor</h3>
-                    <p class="text-xs text-slate-500 leading-relaxed">
-                        Latih percakapan nyata bersama AI Tutor, dapatkan koreksi otomatis, dan kumpulkan XP harian.
-                    </p>
+
+                    <!-- Supporting Pillars (Stacked List) -->
+                    <div class="lg:col-span-5 flex flex-col gap-4">
+                        <div class="program-card p-6 reveal-item">
+                            <h3 class="text-lg font-bold text-slate-900">Materi Terstruktur &amp; Audio</h3>
+                            <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                                Pelajari kosakata, tata bahasa, bacaan, serta pelafalan lengkap dengan contoh kalimat dan terjemahan.
+                            </p>
+                        </div>
+
+                        <div class="program-card p-6 reveal-item">
+                            <h3 class="text-lg font-bold text-slate-900">Kuis Adaptif &amp; Pembahasan</h3>
+                            <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                                Uji pemahaman melalui soal pilihan ganda maupun isian, lengkap dengan pembahasan setiap soal dan rekomendasi materi lanjutan.
+                            </p>
+                        </div>
+
+                        <div class="program-card p-6 reveal-item">
+                            <h3 class="text-lg font-bold text-slate-900">XP, Daily Streak &amp; Leaderboard</h3>
+                            <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                                Kumpulkan XP dari materi dan kuis, pantau konsistensi streak harian, dan lihat posisi belajar Anda di papan peringkat.
+                            </p>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- CALL TO ACTION BANNER -->
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
-        <div class="bg-[#1b3358] rounded-2xl p-6 sm:p-10 text-center text-white">
-            <h2 class="text-2xl sm:text-3xl font-bold heading-font mb-3">
-                Siap Memulai Perjalanan Belajarmu?
-            </h2>
-            <p class="text-sm text-white/70 max-w-md mx-auto mb-6">
-                Gabung sekarang dan rasakan pengalaman belajar bahasa asing yang terstruktur dan menyenangkan.
-            </p>
-            <a href="{{ route('register') }}" class="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-[#1b3358] bg-white hover:bg-slate-50 rounded-xl shadow-sm transition">
-                Daftar Akun Gratis Sekarang
-            </a>
-        </div>
-    </section>
+        <!-- Learning Flow -->
+        <section id="alur" class="py-12 lg:py-16">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="grid lg:grid-cols-12 gap-8 items-start">
+                    <div class="lg:col-span-5 reveal-item">
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">
+                            Alur Belajar yang Jelas Sejak Hari Pertama
+                        </h2>
+                        <p class="text-base text-slate-600 mt-2 leading-relaxed">
+                            Setiap aktivitas tercatat di dashboard progres Anda sehingga target bahasa dan level kemampuan selalu terukur.
+                        </p>
+                    </div>
 
-    <!-- FOOTER -->
-    <footer class="border-t border-slate-200/80 bg-white py-5">
+                    <div class="lg:col-span-7 divide-y divide-slate-200 bg-white border border-slate-200 rounded-[20px] px-6 reveal-item">
+                        <div class="py-5 flex gap-4">
+                            <span class="text-sm font-bold text-[#1b3358] shrink-0 pt-0.5">01</span>
+                            <div>
+                                <h3 class="text-base font-bold text-slate-900">Tentukan Bahasa &amp; Level Target</h3>
+                                <p class="text-sm text-slate-600 mt-1">Pilih bahasa target dan tingkat kemahiran awal Anda di dashboard setelah mendaftar.</p>
+                            </div>
+                        </div>
+                        <div class="py-5 flex gap-4">
+                            <span class="text-sm font-bold text-[#1b3358] shrink-0 pt-0.5">02</span>
+                            <div>
+                                <h3 class="text-base font-bold text-slate-900">Pelajari Modul &amp; Selesaikan Kuis</h3>
+                                <p class="text-sm text-slate-600 mt-1">Baca materi sesuai kategori, lalu kerjakan kuis untuk mengukur penguasaan materi.</p>
+                            </div>
+                        </div>
+                        <div class="py-5 flex gap-4">
+                            <span class="text-sm font-bold text-[#1b3358] shrink-0 pt-0.5">03</span>
+                            <div>
+                                <h3 class="text-base font-bold text-slate-900">Latihan Aktif Bersama AI Tutor</h3>
+                                <p class="text-sm text-slate-600 mt-1">Praktikkan kalimat yang baru dipelajari dalam percakapan nyata dan dapatkan koreksi instan.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom CTA Banner -->
+        <section class="max-w-6xl mx-auto px-4 sm:px-6 pb-14">
+            <div class="bg-[#1b3358] rounded-[20px] p-8 sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-white reveal-item">
+                <div class="max-w-xl">
+                    <h2 class="text-2xl sm:text-3xl font-bold">
+                        Siap Memulai Perjalanan Belajarmu?
+                    </h2>
+                    <p class="text-sm sm:text-base text-white/80 mt-2">
+                        Daftar gratis sekarang dan mulai bangun kebiasaan belajar bahasa asing yang konsisten.
+                    </p>
+                </div>
+                <a href="{{ route('register') }}" class="inline-flex items-center justify-center rounded-full px-7 min-h-[44px] text-sm font-bold text-[#1b3358] bg-white hover:bg-slate-100 transition shrink-0">
+                    Daftar Akun Gratis
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 bg-white py-6">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div class="flex items-center gap-2">
-                <img src="{{ asset('images/logo.webp') }}" alt="Sprechly.id Logo" class="w-6 h-6 rounded-md object-contain" />
-                <span class="text-sm font-bold text-[#e5ad41] heading-font">Sprechly.id</span>
+                <img src="{{ asset('images/logo.webp') }}" alt="Sprechly.id Logo" width="24" height="24" class="w-6 h-6 rounded-md object-contain" />
+                <span class="text-sm font-bold text-[#e5ad41]">Sprechly.id</span>
             </div>
-            
-            <p class="text-xs text-slate-400">
+
+            <p class="text-xs text-slate-500">
                 &copy; {{ date('Y') }} SprechlyID. Platform Belajar Bahasa Berbasis AI.
             </p>
 
-            <div class="flex gap-4 text-xs text-slate-500">
-                <a href="{{ route('login') }}" class="hover:text-[#e5ad41] transition">Masuk</a>
-                <a href="{{ route('register') }}" class="hover:text-[#e5ad41] transition">Daftar</a>
+            <div class="flex gap-5 text-xs font-semibold text-slate-600">
+                <a href="{{ route('login') }}" class="hover:text-[#1b3358] transition-colors">Masuk</a>
+                <a href="{{ route('register') }}" class="hover:text-[#1b3358] transition-colors">Daftar</a>
             </div>
         </div>
     </footer>
 
+    <script>
+        (function () {
+            const items = document.querySelectorAll('.reveal-item');
+            if (!items.length) return;
+
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+                items.forEach(el => el.classList.add('is-visible'));
+                return;
+            }
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            items.forEach(el => observer.observe(el));
+        })();
+    </script>
 </body>
 </html>

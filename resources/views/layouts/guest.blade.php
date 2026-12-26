@@ -8,37 +8,41 @@
     
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800|space-grotesk:600,700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.bunny.net/css?family=source-sans-3:400,500,600,700&display=swap" rel="stylesheet" />
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    
+
     <style>
         .auth-container {
             background-color: #f8fafc;
-            background-image: 
-                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.08) 0px, transparent 50%),
-                radial-gradient(at 100% 100%, rgba(14, 165, 233, 0.06) 0px, transparent 50%);
         }
         .auth-card {
             background: #ffffff;
-            border: 1px solid #e2e8f0;
-            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.04), 0 8px 10px -6px rgba(15, 23, 42, 0.02);
+            border: 1px solid #cbd5e1;
+            border-radius: 20px;
+            box-shadow: 0 14px 28px rgba(27, 51, 88, 0.08);
+            animation: authFadeIn 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        @keyframes authFadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
         .form-input {
             width: 100%;
-            padding: 0.6875rem 0.9375rem;
-            border-radius: 0.75rem;
+            min-height: 44px;
+            padding: 0.625rem 1rem;
+            border-radius: 999px;
             border: 1px solid #cbd5e1;
             font-size: 0.875rem;
             line-height: 1.25rem;
             color: #0f172a;
             background-color: #ffffff;
-            transition: all 0.15s ease-in-out;
+            transition: border-color 180ms ease, box-shadow 180ms ease;
             outline: none;
         }
         .form-input:focus {
             border-color: #1b3358;
-            box-shadow: 0 0 0 3px rgba(27, 51, 88, 0.15);
+            box-shadow: 0 0 0 3px rgba(27, 51, 88, 0.14);
         }
         .form-input::placeholder {
             color: #94a3b8;
@@ -55,33 +59,34 @@
             align-items: center;
             justify-content: center;
             width: 100%;
-            padding: 0.75rem 1rem;
-            border-radius: 0.75rem;
-            font-size: 0.875rem;
+            min-height: 44px;
+            padding: 0.75rem 1.25rem;
+            border-radius: 999px;
+            font-size: 0.9375rem;
             font-weight: 600;
             color: #ffffff;
             background-color: #1b3358;
             border: 1px solid transparent;
-            transition: all 0.15s ease;
-            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            transition: background-color 180ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease;
+            box-shadow: 0 6px 16px rgba(27, 51, 88, 0.14);
             cursor: pointer;
         }
         .btn-submit:hover {
             background-color: #12223c;
         }
         .btn-submit:active {
-            transform: translateY(1px);
+            transform: scale(0.98);
         }
     </style>
 </head>
-<body class="h-full antialiased text-slate-800 auth-container" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+<body class="h-full antialiased text-slate-800 auth-container" style="font-family: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif;">
     <div class="min-h-screen flex flex-col justify-center py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
         
         <!-- Header / Logo -->
         <div class="sm:mx-auto sm:w-full sm:max-w-md text-center mt-6 sm:mt-10 mb-4 sm:mb-6">
             <a href="/" class="inline-flex items-center gap-2.5 group">
                 <img src="{{ asset('images/logo.webp') }}" alt="Sprechly.id Logo" width="44" height="44" style="width: 44px; height: 44px; object-fit: contain;" class="rounded-xl shadow-sm group-hover:scale-105 transition-transform duration-200" />
-                <span class="text-2xl font-bold text-[#e5ad41] tracking-tight" style="font-family: 'Space Grotesk', sans-serif;">
+                <span class="text-2xl font-bold text-[#e5ad41] tracking-tight" style="font-family: 'Source Sans 3', sans-serif;">
                     Sprechly.id
                 </span>
             </a>
@@ -89,7 +94,7 @@
 
         <!-- Main Card -->
         <div class="sm:mx-auto sm:w-full sm:max-w-[440px] my-2">
-            <div class="auth-card py-8 px-6 sm:px-9 rounded-2xl">
+            <div class="auth-card py-8 px-6 sm:px-9">
                 {{ $slot }}
             </div>
             
