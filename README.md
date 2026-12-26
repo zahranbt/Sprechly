@@ -90,10 +90,12 @@ php artisan serve
 npm run dev
 ```
 
-## Default Admin Seeder
+## Default Akun Admin & User
 
 - Email: `admin@sprechly.test`
-- Password: `password`
+- Password: `admin@sprechly.test`
+- Email: `user1@test.com`
+- Password: `password1`
 
 ## Gemini API
 
