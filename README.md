@@ -1,117 +1,82 @@
-# SprechlyID
+# Sprechly Indonesia
 
-Platform pembelajaran bahasa asing berbasis Laravel + Blade + Tailwind CSS dengan fokus pada 5 bahasa utama: English, Mandarin, Korean, German, dan Japanese.
+![Sprechly Indonesia](sprechly.jpg)
 
-## Fitur Yang Sudah Dibangun
+A language learning platform that helps young Indonesians feel confident speaking, not just memorizing vocabulary and grammar.
 
-- Registrasi, login, verifikasi email (Laravel Breeze)
-- Profil user + pengaturan bahasa dipelajari + level kemampuan
-- Materi pembelajaran per level dan kategori
-- Quiz multi format dengan penilaian otomatis, pembahasan, progress, dan rekomendasi materi
-- AI Assistant (Gemini) untuk:
-  - AI Conversation
-  - Grammar Correction
-  - AI Writing Correction
-  - AI Roleplay
-- Progress dashboard:
-  - XP, level, streak
-  - riwayat aktivitas
-  - challenge aktif
-- Gamifikasi:
-  - XP
-  - app level
-  - daily streak
-  - achievement
-  - badge (struktur)
-  - leaderboard
-  - daily/weekly challenge
-- Admin dashboard:
-  - kelola materi
-  - kelola quiz
-  - kelola bahasa
-  - kelola user
-  - kelola konten AI
-- REST API v1 dengan Sanctum
+## The problem
 
-## Teknologi
+Many people skip job interviews, scholarships, and international communities. Often it is not because they lack ability, but because they are afraid to speak.
 
-- Laravel 10
-- Blade + Tailwind CSS
-- MySQL
-- Laravel Auth (Breeze)
-- Laravel REST API
-- Storage local / S3-compatible (siap konfigurasi)
-- Git + GitHub
+## Status
 
-## Warna Tema
+This started as a team project for the Startup Challenge at Cakrawala University in 2026, where we finished the concept and the app design. This repository now holds the first version of the web app, with code by [Ataya24](https://github.com/Ataya24).
 
-- Primary: Indigo (`#4F46E5`)
-- Primary Hover: Dark Indigo (`#3730A3`)
-- Secondary: Sky Blue (`#0EA5E9`)
-- Background: Soft Gray (`#F8FAFC`)
-- Surface/Card: White (`#FFFFFF`)
-- Text Utama: Slate (`#334155`)
-- Text Sekunder: Slate Gray (`#64748B`)
-- Border: Light Slate (`#CBD5E1`)
+## Features
 
-## Setup Lokal
+- Five languages: English, Mandarin, Korean, German, and Japanese
+- Register, log in, and choose a language and level
+- Learning materials by level and category
+- Quizzes with automatic scoring
+- AI assistant powered by Gemini
+- Progress dashboard with XP, streaks, achievements, and a leaderboard
+- Admin pages for materials, quizzes, languages, users, and AI content
 
-1. Install dependency PHP
+## Built with
 
-```bash
-composer install
-```
+Laravel 10, Blade, Tailwind CSS, MySQL, Laravel Breeze, and the Gemini API.
 
-2. Install dependency frontend
+## Run it on your computer
 
-```bash
-npm install
-```
+You need PHP 8.1 or newer, Composer, Node.js, and MySQL.
 
-3. Generate key dan konfigurasi env
+1. Install everything:
 
-```bash
-cp .env.example .env
-php artisan key:generate
-```
+   ```bash
+   composer install
+   npm install
+   ```
 
-4. Atur koneksi database MySQL di `.env`
+2. Create your settings file:
 
-5. Jalankan migration + seeder
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
 
-```bash
-php artisan migrate --seed
-```
+3. Open `.env` and fill in your MySQL connection. For the AI assistant, also fill in `GEMINI_API_KEY` (see [GEMINI_API_SETUP.md](GEMINI_API_SETUP.md)). Never upload your `.env` file.
 
-6. Jalankan aplikasi
+4. Create the tables and sample data:
 
-```bash
-php artisan serve
-npm run dev
-```
+   ```bash
+   php artisan migrate --seed
+   ```
 
-## Default Akun Admin & User
+5. Start the app. Run each command in its own terminal:
 
-- Email: `admin@sprechly.test`
-- Password: `admin@sprechly.test`
-- Email: `user2@test.com`
-- Password: `password2`
+   ```bash
+   php artisan serve
+   npm run dev
+   ```
 
-## Gemini API
+Sample accounts, for local testing only:
 
-Set env berikut:
+| Role | Email | Password |
+|---|---|---|
+| Admin | `admin@sprechly.test` | `password` |
+| Learner | `learner@sprechly.test` | `password` |
 
-- `GEMINI_API_KEY`
-- `GEMINI_ENDPOINT` (default: `https://generativelanguage.googleapis.com/v1beta`)
+## What I am building next
 
-## Endpoint API v1
+I am [Zahran](https://github.com/zahranbt), an AI student, and I am continuing the project with one small feature: a practice partner for English job interviews, using text.
 
-- `GET /api/v1/materials`
-- `GET /api/v1/materials/{id}`
-- `GET /api/v1/quizzes`
-- `GET /api/v1/quizzes/{id}`
-- `POST /api/v1/quizzes/{id}/submit`
-- `GET /api/v1/progress/dashboard`
-- `GET /api/v1/progress/history`
+- [x] Choose one focus: job interviews in English
+- [ ] Write example conversations by hand
+- [ ] Build a simple Python program that asks questions and saves answers
+- [ ] Connect it to an AI model that runs on my laptop
+- [ ] Compare the AI feedback with my own examples
+- [ ] Test it with three friends
 
-Semua endpoint API v1 menggunakan middleware `auth:sanctum`.
+## Links
+
+- Instagram: [@sprechly.id](https://instagram.com/sprechly.id)
