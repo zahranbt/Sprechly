@@ -10,7 +10,7 @@ Many people skip job interviews, scholarships, and international communities. Of
 
 ## Status
 
-This started as a team project for the Startup Challenge at Cakrawala University in 2026, where we finished the concept and the app design. This repository now holds the first version of the web app, with code by [Ataya24](https://github.com/Ataya24).
+We are a team of about 10 people. Sprechly started as our project for the Startup Challenge at Cakrawala University in 2026, where we finished the concept and the app design. This repository now holds the first version of our web app.
 
 ## Features
 
@@ -66,15 +66,15 @@ Sample accounts, for local testing only:
 | Admin | `admin@sprechly.test` | `password` |
 | Learner | `learner@sprechly.test` | `password` |
 
-## What I am building next
+## What we are building next
 
-I am [Zahran](https://github.com/zahranbt), an AI student, and I am continuing the project with one small feature: a practice partner for English job interviews, using text.
+We are continuing the project with one small feature: a practice partner for English job interviews, using text.
 
 - [x] Choose one focus: job interviews in English
 - [ ] Write example conversations by hand
 - [ ] Build a simple Python program that asks questions and saves answers
-- [ ] Connect it to an AI model that runs on my laptop
-- [ ] Compare the AI feedback with my own examples
+- [ ] Connect it to an AI model that runs on a laptop
+- [ ] Compare the AI feedback with our own examples
 - [ ] Test it with three friends
 
 ## Links
