@@ -1,9 +1,9 @@
 {
-    "name": "laravel/laravel",
+    "name": "sprechly/sprechly-web",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
-    "keywords": ["laravel", "framework"],
-    "license": "MIT",
+    "description": "Sprechly, a language learning platform that helps people feel confident speaking.",
+    "keywords": ["language-learning", "laravel"],
+    "license": "proprietary",
     "require": {
         "php": "^8.2",
         "guzzlehttp/guzzle": "^7.2",

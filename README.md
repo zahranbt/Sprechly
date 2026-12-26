@@ -4,31 +4,34 @@
 
 A language learning platform that helps young Indonesians feel confident speaking, not just memorizing vocabulary and grammar.
 
+**Try it: [sprechly-production.up.railway.app](https://sprechly-production.up.railway.app)**
+
 ## The problem
 
 Many people skip job interviews, scholarships, and international communities. Often it is not because they lack ability, but because they are afraid to speak.
 
 ## Status
 
-We are a team of about 10 people. Sprechly started as our project for the Startup Challenge at Cakrawala University in 2026, where we finished the concept and the app design. This repository now holds the first version of our web app.
+We are a team of about 10 people. Sprechly started as our project for the Startup Challenge at Cakrawala University in 2026, where we finished the concept and the app design. This repository holds the first version of our web app, which is now online.
 
 ## Features
 
 - Five languages: English, Mandarin, Korean, German, and Japanese
-- Register, log in, and choose a language and level
+- Register with email verification, log in, and choose a language and level
+- A practice microphone that records your voice and plays it back
 - Learning materials by level and category
 - Quizzes with automatic scoring
-- AI assistant powered by Gemini
+- AI tutor powered by Gemini for casual chat, interview practice, and writing correction
 - Progress dashboard with XP, streaks, achievements, and a leaderboard
 - Admin pages for materials, quizzes, languages, users, and AI content
 
 ## Built with
 
-Laravel 10, Blade, Tailwind CSS, MySQL, Laravel Breeze, and the Gemini API.
+Laravel 10, Blade, Tailwind CSS, Alpine.js, SQLite, Laravel Breeze, the Gemini API, and Brevo for email. The online version runs on Railway.
 
 ## Run it on your computer
 
-You need PHP 8.2 or newer, Composer, Node.js, and MySQL.
+You need PHP 8.2 or newer, Composer, and Node.js. The database is SQLite, a single file, so there is no database server to install.
 
 1. Install everything:
 
@@ -44,20 +47,24 @@ You need PHP 8.2 or newer, Composer, Node.js, and MySQL.
    php artisan key:generate
    ```
 
-3. Open `.env` and fill in your MySQL connection. For the AI assistant, also fill in `GEMINI_API_KEY` (see [GEMINI_API_SETUP.md](GEMINI_API_SETUP.md)). Never upload your `.env` file.
+3. For the AI tutor, open `.env` and fill in `GEMINI_API_KEY` (see [GEMINI_API_SETUP.md](GEMINI_API_SETUP.md)). Everything else works without it. Never upload your `.env` file.
 
-4. Create the tables and sample data:
+4. Create the tables and sample data. Answer `yes` when it asks to create the database file:
 
    ```bash
    php artisan migrate --seed
    ```
 
-5. Start the app. Run each command in its own terminal:
+5. Build the styles and start the app:
 
    ```bash
+   npm run build
    php artisan serve
-   npm run dev
    ```
+
+6. Open http://127.0.0.1:8000. Run `npm run build` again whenever you change CSS or JavaScript.
+
+To check that everything still works, run `php artisan test`.
 
 Sample accounts, for local testing only:
 
@@ -79,4 +86,11 @@ We are continuing the project with one small feature: a practice partner for Eng
 
 ## Links
 
+- Website: [sprechly-production.up.railway.app](https://sprechly-production.up.railway.app)
 - Instagram: [@sprechly.id](https://instagram.com/sprechly.id)
+- LinkedIn: [Sprechly.id](https://www.linkedin.com/in/sprechly-id-88554b430/)
+- Email: sprechly.id@gmail.com
+
+## License
+
+© 2026 Sprechly team. All rights reserved. You are welcome to read this code and learn from it, but please ask us before you copy, publish, or sell any part of it.
